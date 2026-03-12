@@ -5,11 +5,11 @@ import Footer from "./Components/Footer";
 //react router dom
 import { Route, Routes } from 'react-router-dom';
 
-// Pages
-import Home from "./Pages/Home";
-import Projectes from "./Pages/Projectes";
-import About from "./Pages/About";
-import Contact from "./Pages/Contact";
+// Sections
+import Home from "./sections/Home";
+import Projectes from "./sections/Projectes";
+import About from "./sections/About";
+import Contact from "./sections/Contact";
 
 // Redux Store
 import { useSelector } from 'react-redux';

@@ -25,6 +25,6 @@ export const listSlice = createSlice({
 });
 
 // Action creators are generated for each case reducer function
-export const { openDarkMode, closeDarkMode, openModal, closeModal, openProject, closeProject } = listSlice.actions;
+export const { openDarkMode, closeDarkMode } = listSlice.actions;
 
 export default listSlice.reducer;

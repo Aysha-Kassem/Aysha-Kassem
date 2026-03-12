@@ -10,10 +10,11 @@ import { TbBrandCpp } from "react-icons/tb";
 import { FaWordpressSimple } from "react-icons/fa";
 import { SiMicrosoftpowerpoint } from "react-icons/si";
 import { SiMicrosoftexcel } from "react-icons/si";
-import { DiJqueryLogo } from "react-icons/di";
 import { SiRedux } from "react-icons/si";
 import { SiReactrouter } from "react-icons/si";
-
+import { FaGit } from "react-icons/fa";
+import { FaGithub } from "react-icons/fa";
+import { SiMysql } from "react-icons/si";
 
 
 export default function Skills (){
@@ -61,8 +62,20 @@ export default function Skills (){
                                 <DiJqueryLogo className="size-5 dark:text-zinc-400" />
                                 <h5 className="text-zinc-600 dark:text-zinc-400 text-sm font-thin">jQuery</h5>
                             </div> */}
-                            <div className="w-36 h-16 hidden"></div>
-
+                            {/* git */}
+                    
+                            <div className=" p-2 w-32 h-16 flex flex-col justify-center items-center border border-zinc-800 dark:border-zinc-200 rounded-md gap-1">
+                                <FaGit  className="size-5 dark:text-zinc-400" />
+                                <h5 className="text-zinc-600 dark:text-zinc-400 text-sm font-thin">Git</h5>
+                            </div>
+                            <div className=" p-2 w-32 h-16 flex flex-col justify-center items-center border border-zinc-800 dark:border-zinc-200 rounded-md gap-1">
+                                <FaGithub  className="size-5 dark:text-zinc-400" />
+                                <h5 className="text-zinc-600 dark:text-zinc-400 text-sm font-thin">Github</h5>
+                            </div>
+                            <div className=" p-2 w-32 h-16 flex flex-col justify-center items-center border border-zinc-800 dark:border-zinc-200 rounded-md gap-1">
+                                <SiMysql  className="size-5 dark:text-zinc-400" />
+                                <h5 className="text-zinc-600 dark:text-zinc-400 text-sm font-thin">Mysql</h5>
+                            </div>
                         </div>
                     </div>
                     <div className="grid gap-5">

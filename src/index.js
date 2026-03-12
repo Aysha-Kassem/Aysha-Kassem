@@ -1,7 +1,7 @@
 // CSS
-import "./style.css";
+import "./app/globals.css";
 
-// Pages
+// App
 import App from "./App";
 
 // React
