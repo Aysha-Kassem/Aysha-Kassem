@@ -12,7 +12,16 @@ const fields = [
   { name: "subject", label: "Subject", type: "text", autoComplete: "off" },
 ];
 
-export default function Contact() {
+export default function Contact({ content = {} }) {
+  const heading = content.contact_heading || "Contact with me.";
+  const subheading =
+    content.contact_subheading || "Are you ready to work together?";
+  const intro = content.contact_intro || "Let's start a project! Hire me.";
+  const body =
+    content.contact_body ||
+    "I'm Open To Any Communication! Feel Free To Contact Me Any Convenient Way! I'm Always Interested In Hearing About New Projects And Opportunities.";
+  const contactEmail = content.contact_email || "ayshakassem59@gmail.com";
+  const contactPhone = content.contact_phone || "+201096384780";
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -61,21 +70,19 @@ export default function Contact() {
       {/* Left Section */}
       <div className="md:py-32 flex flex-col gap-5">
         <h3 className="font-bold text-3xl text-black dark:text-white">
-          Contact with me. <hr className="size-2/3" />
+          {heading} <hr className="size-2/3" />
         </h3>
         <div className="grid gap-5">
           <div>
             <h3 className="text-lg text-zinc-800 dark:text-zinc-300 font-bold">
-              Are you ready to work together?
+              {subheading}
             </h3>
             <p className="text-zinc-700 dark:text-zinc-500 flex items-center gap-1">
               <IoIosShareAlt />
-              Let's start a project! Hire me.
+              {intro}
             </p>
             <p className="text-sm max-w-md text-zinc-600 dark:text-zinc-400">
-              I'm Open To Any Communication! Feel Free To Contact Me Any
-              Convenient Way! I'm Always Interested In Hearing About New
-              Projects And Opportunities.
+              {body}
             </p>
           </div>
           <div>
@@ -85,11 +92,11 @@ export default function Contact() {
             <div className="text-zinc-600 dark:text-zinc-400">
               <h3 className="flex items-center gap-2">
                 <MdOutlineEmail />
-                ayshakassem59@gmail.com
+                {contactEmail}
               </h3>
               <h3 className="flex items-center gap-2">
                 <FaWhatsapp />
-                +201096384780
+                {contactPhone}
               </h3>
             </div>
           </div>

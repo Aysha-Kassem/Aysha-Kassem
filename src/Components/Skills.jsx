@@ -1,122 +1,54 @@
-// ICON
-import { FaHtml5 } from "react-icons/fa";
-import { FaCss3 } from "react-icons/fa";
-import { FaBootstrap } from "react-icons/fa";
-import { SiTailwindcss } from "react-icons/si";
-import { FaReact } from "react-icons/fa";
-import { FaJava } from "react-icons/fa";
-import { FaPython } from "react-icons/fa";
-import { TbBrandCpp } from "react-icons/tb";
-import { FaWordpressSimple } from "react-icons/fa";
-import { SiMicrosoftpowerpoint } from "react-icons/si";
-import { SiMicrosoftexcel } from "react-icons/si";
-import { SiRedux } from "react-icons/si";
-import { SiReactrouter } from "react-icons/si";
-import { FaGit } from "react-icons/fa";
-import { FaGithub } from "react-icons/fa";
-import { SiMysql } from "react-icons/si";
+import { iconMap } from "../lib/icon-map";
 
+export default function Skills({ skills = [] }) {
+  const grouped = skills.reduce((acc, skill) => {
+    const category = skill.category || "Skills";
+    if (!acc[category]) acc[category] = [];
+    acc[category].push(skill);
+    return acc;
+  }, {});
 
-export default function Skills (){
-    return(
-        <div className="grid gap-2">
-                <h3 className="font-bold text-2xl text-zinc-900 dark:text-zinc-200">Skills. <hr /></h3>
-                <div className="grid gap-2">
-                    <div className="text-zinc-700 dark:text-zinc-300 grid gap-3">
-                        <h3>Tools Expertness For Web</h3>
-                        <div className="flex flex-wrap gap-3">
-                            <div className=" p-2 w-32 h-16 flex flex-col justify-center items-center border border-zinc-800 dark:border-zinc-200 rounded-md gap-1">
-                                <FaHtml5 className="size-5 dark:text-zinc-400" />
-                                <h5 className="text-zinc-600 dark:text-zinc-400 text-sm font-thin">HTML5</h5>
-                            </div>
-                            <div className=" p-2 w-32 h-16 flex flex-col justify-center items-center border border-zinc-800 dark:border-zinc-200 rounded-md gap-1">
-                                <FaCss3 className="size-5 dark:text-zinc-400" />
-                                <h5 className="text-zinc-600 dark:text-zinc-400 text-sm font-thin">CSS3</h5>
-                            </div>
-                            <div className=" p-2 w-32 h-16 flex flex-col justify-center items-center border border-zinc-800 dark:border-zinc-200 rounded-md gap-1">
-                                <FaHtml5 className="size-5 dark:text-zinc-400" />
-                                <h5 className="text-zinc-600 dark:text-zinc-400 text-sm font-thin">Javascript</h5>
-                            </div>
-                            <div className=" p-2 w-32 h-16 flex flex-col justify-center items-center border border-zinc-800 dark:border-zinc-200 rounded-md gap-1">
-                                <FaBootstrap className="size-5 dark:text-zinc-400" />
-                                <h5 className="text-zinc-600 dark:text-zinc-400 text-sm font-thin">Bootstrap</h5>
-                            </div>
-                            <div className=" p-2 w-32 h-16 flex flex-col justify-center items-center border border-zinc-800 dark:border-zinc-200 rounded-md gap-1">
-                                <SiTailwindcss className="size-5 dark:text-zinc-400" />
-                                <h5 className="text-zinc-600 dark:text-zinc-400 text-sm font-thin">Tailwind</h5>
-                            </div>
-                            <div className=" p-2 w-32 h-16 flex flex-col justify-center items-center border border-zinc-800 dark:border-zinc-200 rounded-md gap-1">
-                                <FaReact className="size-5 dark:text-zinc-400" />
-                                <h5 className="text-zinc-600 dark:text-zinc-400 text-sm font-thin">ReactJS</h5>
-                            </div>
-                            <div className=" p-2 w-32 h-16 flex flex-col justify-center items-center border border-zinc-800 dark:border-zinc-200 rounded-md gap-1">
-                                <SiReactrouter
-                                className="size-5 dark:text-zinc-400" />
-                                <h5 className="text-zinc-600 dark:text-zinc-400 text-sm font-thin">React Router Dom</h5>
-                            </div>
-                            <div className=" p-2 w-32 h-16 flex flex-col justify-center items-center border border-zinc-800 dark:border-zinc-200 rounded-md gap-1">
-                                <SiRedux  className="size-5 dark:text-zinc-400" />
-                                <h5 className="text-zinc-600 dark:text-zinc-400 text-sm font-thin">React Redux</h5>
-                            </div>
-                            {/* <div className=" p-2 w-32 h-16 flex flex-col justify-center items-center border border-zinc-800 dark:border-zinc-200 rounded-md gap-1">
-                                <DiJqueryLogo className="size-5 dark:text-zinc-400" />
-                                <h5 className="text-zinc-600 dark:text-zinc-400 text-sm font-thin">jQuery</h5>
-                            </div> */}
-                            {/* git */}
-                    
-                            <div className=" p-2 w-32 h-16 flex flex-col justify-center items-center border border-zinc-800 dark:border-zinc-200 rounded-md gap-1">
-                                <FaGit  className="size-5 dark:text-zinc-400" />
-                                <h5 className="text-zinc-600 dark:text-zinc-400 text-sm font-thin">Git</h5>
-                            </div>
-                            <div className=" p-2 w-32 h-16 flex flex-col justify-center items-center border border-zinc-800 dark:border-zinc-200 rounded-md gap-1">
-                                <FaGithub  className="size-5 dark:text-zinc-400" />
-                                <h5 className="text-zinc-600 dark:text-zinc-400 text-sm font-thin">Github</h5>
-                            </div>
-                            <div className=" p-2 w-32 h-16 flex flex-col justify-center items-center border border-zinc-800 dark:border-zinc-200 rounded-md gap-1">
-                                <SiMysql  className="size-5 dark:text-zinc-400" />
-                                <h5 className="text-zinc-600 dark:text-zinc-400 text-sm font-thin">Mysql</h5>
-                            </div>
-                        </div>
-                    </div>
-                    <div className="grid gap-5">
-                        <div className="text-zinc-700 dark:text-zinc-300 grid gap-3">
-                            <h3>More Languages</h3>
-                            <div className="flex flex-wrap gap-3">
-                                <div className=" p-2 w-32 h-16 flex flex-col justify-center items-center border border-zinc-800 dark:border-zinc-200 rounded-md gap-1">
-                                    <TbBrandCpp />
-                                    <h5 className="text-zinc-600 dark:text-zinc-400 text-sm font-thin">C</h5>
-                                </div>
-                                <div className=" p-2 w-32 h-16 flex flex-col justify-center items-center border border-zinc-800 dark:border-zinc-200 rounded-md gap-1">
-                                    <FaJava className="size-5 dark:text-zinc-400" />
-                                    <h5 className="text-zinc-600 dark:text-zinc-400 text-sm font-thin">JAVA</h5>
-                                </div>
-                                <div className=" p-2 w-32 h-16 flex flex-col justify-center items-center border border-zinc-800 dark:border-zinc-200 rounded-md gap-1">
-                                    <FaPython className="size-5 dark:text-zinc-400" />
-                                    <h5 className="text-zinc-600 dark:text-zinc-400 text-sm font-thin">Python</h5>
-                                </div>
-                            </div>
-                        </div>
-                        <div className="text-zinc-700 dark:text-zinc-300 grid gap-3">
-                            <h3>Techical Skills</h3>
-                            <div className="flex flex-wrap gap-3">
-                                <div className=" p-2 w-32 h-16 flex flex-col justify-center items-center border border-zinc-800 dark:border-zinc-200 rounded-md gap-1">
-                                    <FaWordpressSimple className="size-5 dark:text-zinc-400" />
-                                    <h5 className="text-zinc-600 dark:text-zinc-400 text-sm font-thin">Word</h5>
-                                </div>
-                                <div className=" p-2 w-32 h-16 flex flex-col justify-center items-center border border-zinc-800 dark:border-zinc-200 rounded-md gap-1">
-                                    <SiMicrosoftpowerpoint className="size-5 dark:text-zinc-400" />
-                                    <h5 className="text-zinc-600 dark:text-zinc-400 text-sm font-thin">PowerPoint</h5>
-                                </div>
-                                <div className=" p-2 w-32 h-16 flex flex-col justify-center items-center border border-zinc-800 dark:border-zinc-200 rounded-md gap-1">
-                                    <SiMicrosoftexcel className="size-5 dark:text-zinc-400" />
-                                    <h5 className="text-zinc-600 dark:text-zinc-400 text-sm font-thin">Excel</h5>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+  const categories = Object.keys(grouped);
 
+  return (
+    <div className="grid gap-6">
+      <h3 className="font-bold text-2xl text-zinc-900 dark:text-zinc-200">
+        Skills. <hr />
+      </h3>
+      {categories.length === 0 ? (
+        <p className="text-sm text-zinc-600 dark:text-zinc-400">
+          No skills added yet. Add your skills from the admin dashboard.
+        </p>
+      ) : null}
+      <div className="grid gap-6">
+        {categories.map((category) => (
+          <div key={category} className="grid gap-3">
+            <h4 className="text-zinc-700 dark:text-zinc-300 font-semibold">
+              {category}
+            </h4>
+            <div className="flex flex-wrap gap-3">
+              {grouped[category].map((skill) => {
+                const Icon = iconMap[skill.icon_key] || null;
+                return (
+                  <div
+                    key={skill.id}
+                    className="p-3 w-32 h-20 flex flex-col justify-center items-center border border-zinc-200 dark:border-zinc-600 rounded-md gap-2 bg-white/70 dark:bg-zinc-900/40"
+                  >
+                    {Icon ? (
+                      <Icon className="size-5 text-zinc-700 dark:text-zinc-300" />
+                    ) : (
+                      <div className="size-5 rounded-full bg-zinc-200 dark:bg-zinc-700" />
+                    )}
+                    <h5 className="text-zinc-600 dark:text-zinc-400 text-xs font-medium text-center">
+                      {skill.title}
+                    </h5>
+                  </div>
+                );
+              })}
             </div>
-
-    )
+          </div>
+        ))}
+      </div>
+    </div>
+  );
 }

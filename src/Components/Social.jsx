@@ -20,7 +20,7 @@ export default function Social() {
           <IoLogoInstagram className="text-2xl bg-slate-200 size-12 p-3 rounded-md" />
         </a>
         <a
-          href="https://www.linkedin.com/in/aysha-kassem-111827313"
+          href="https://www.linkedin.com/in/aysha-kassem-111827313/"
           target="_blank"
           rel="noopener noreferrer"
         >

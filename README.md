@@ -1,70 +1,60 @@
-# Getting Started with Create React App
+# Aysha Kassem Portfolio (Next.js)
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+This portfolio is built with Next.js (App Router) and Tailwind CSS.
+It includes:
+- A public portfolio site.
+- A posts section for travel/certificates updates.
+- An admin dashboard to edit skills, services, education, projects, and posts.
 
-## Available Scripts
+## Development
 
-In the project directory, you can run:
+```bash
+npm install
+npm run dev
+```
 
-### `npm start`
+## Environment variables
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+Create a `.env.local` file with:
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+```
+NEXT_PUBLIC_SUPABASE_URL=your_supabase_project_url
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
+NEXT_PUBLIC_ADMIN_EMAIL=ayshakassem59@gmail.com
+GMAIL_USER=ayshakassem59@gmail.com
+GMAIL_PASS=your_gmail_app_password
+CONTACT_TO_EMAIL=ayshakassem59@gmail.com
+```
 
-### `npm test`
+## Supabase setup
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+1. Create a Supabase project.
+2. Go to SQL Editor and run `supabase/schema.sql` (replace `{{ADMIN_EMAIL}}`).
+3. Enable Google provider in Authentication → Providers.
+4. Set redirect URLs to:
+   - `http://localhost:3000/admin`
+   - Your Vercel production URL + `/admin`
 
-### `npm run build`
+## Admin dashboard
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+Visit `/admin` and sign in with Google.
+Only the email in `NEXT_PUBLIC_ADMIN_EMAIL` can edit data.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### Page text keys
+You can edit the main page text in the `Page Text` section of the admin panel.
+Recommended keys:
+- `hero_kicker`, `hero_name`, `hero_subtitle`
+- `hero_badge_1`, `hero_badge_2`, `hero_badge_3`
+- `about_title`, `about_role`
+- `about_paragraph_1`, `about_paragraph_2`
+- `contact_heading`, `contact_subheading`, `contact_intro`, `contact_body`
+- `contact_email`, `contact_phone`
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## Contact form
 
-### `npm run eject`
+The contact form posts to `/api/sendEmail` and sends to `GMAIL_USER`.
+Use a Gmail App Password (not your normal password).
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## Deployment
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Deploy to Vercel. Add the environment variables in Vercel → Project Settings → Environment Variables.

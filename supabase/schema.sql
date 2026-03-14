@@ -1,0 +1,113 @@
+-- Replace {{ayshakassem59@gmail.com}} with your email before running.
+
+create table if not exists public.skills (
+  id uuid primary key default gen_random_uuid(),
+  title text not null,
+  category text,
+  icon_key text,
+  "order" integer default 1,
+  created_at timestamptz default now()
+);
+
+create table if not exists public.services (
+  id uuid primary key default gen_random_uuid(),
+  title text not null,
+  description text,
+  icon_key text,
+  "order" integer default 1,
+  created_at timestamptz default now()
+);
+
+create table if not exists public.education (
+  id uuid primary key default gen_random_uuid(),
+  title text not null,
+  subtitle text,
+  date_range text,
+  description text,
+  image_url text,
+  icon_key text,
+  "order" integer default 1,
+  created_at timestamptz default now()
+);
+
+create table if not exists public.projects (
+  id uuid primary key default gen_random_uuid(),
+  title text not null,
+  description text,
+  image_url text,
+  live_url text,
+  repo_url text,
+  "order" integer default 1,
+  created_at timestamptz default now()
+);
+
+create table if not exists public.posts (
+  id uuid primary key default gen_random_uuid(),
+  title text not null,
+  slug text unique,
+  summary text,
+  content text,
+  cover_image_url text,
+  category text,
+  published_at date,
+  created_at timestamptz default now()
+);
+
+create table if not exists public.content_blocks (
+  id uuid primary key default gen_random_uuid(),
+  key text unique not null,
+  value text,
+  group_name text,
+  "order" integer default 1,
+  created_at timestamptz default now()
+);
+
+alter table public.skills enable row level security;
+alter table public.services enable row level security;
+alter table public.education enable row level security;
+alter table public.projects enable row level security;
+alter table public.posts enable row level security;
+alter table public.content_blocks enable row level security;
+
+create policy "Public read skills" on public.skills
+  for select using (true);
+create policy "Public read services" on public.services
+  for select using (true);
+create policy "Public read education" on public.education
+  for select using (true);
+create policy "Public read projects" on public.projects
+  for select using (true);
+create policy "Public read posts" on public.posts
+  for select using (true);
+create policy "Public read content blocks" on public.content_blocks
+  for select using (true);
+
+create policy "Admin write skills" on public.skills
+  for all
+  using (auth.role() = 'authenticated' and (auth.jwt() ->> 'email') = '{{ADMIN_EMAIL}}')
+  with check (auth.role() = 'authenticated' and (auth.jwt() ->> 'email') = '{{ADMIN_EMAIL}}');
+
+create policy "Admin write services" on public.services
+  for all
+  using (auth.role() = 'authenticated' and (auth.jwt() ->> 'email') = '{{ADMIN_EMAIL}}')
+  with check (auth.role() = 'authenticated' and (auth.jwt() ->> 'email') = '{{ADMIN_EMAIL}}');
+
+create policy "Admin write education" on public.education
+  for all
+  using (auth.role() = 'authenticated' and (auth.jwt() ->> 'email') = '{{ADMIN_EMAIL}}')
+  with check (auth.role() = 'authenticated' and (auth.jwt() ->> 'email') = '{{ADMIN_EMAIL}}');
+
+create policy "Admin write projects" on public.projects
+  for all
+  using (auth.role() = 'authenticated' and (auth.jwt() ->> 'email') = '{{ADMIN_EMAIL}}')
+  with check (auth.role() = 'authenticated' and (auth.jwt() ->> 'email') = '{{ADMIN_EMAIL}}');
+
+create policy "Admin write posts" on public.posts
+  for all
+  using (auth.role() = 'authenticated' and (auth.jwt() ->> 'email') = '{{ADMIN_EMAIL}}')
+  with check (auth.role() = 'authenticated' and (auth.jwt() ->> 'email') = '{{ADMIN_EMAIL}}');
+
+create policy "Admin write content blocks" on public.content_blocks
+  for all
+  using (auth.role() = 'authenticated' and (auth.jwt() ->> 'email') = '{{ADMIN_EMAIL}}')
+  with check (auth.role() = 'authenticated' and (auth.jwt() ->> 'email') = '{{ADMIN_EMAIL}}');

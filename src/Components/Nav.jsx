@@ -28,9 +28,9 @@ export default function Nav() {
     const dispatch = useDispatch();
 
     return (
-        <nav>
+        <nav className="sticky top-0 z-40 backdrop-blur">
                 <div className='flex flex-col dark:text-zinc-400'>
-                    <div className="py-3 pt-7 p-5 flex justify-between items-center font-serif text-xl md:justify-evenly md:gap-10 lg:gap-36">
+                    <div className="py-3 pt-7 px-5 flex justify-between items-center font-serif text-xl md:justify-evenly md:gap-10 lg:gap-36 bg-white/70 dark:bg-zinc-900/60 border-b border-transparent">
                         <Link onClick={() => { setOpenList(false) }} href="/" className="flex justify-center items-center gap-1">
                             <Image className="w-6 h-6 rounded-full dark:bg-zinc-400" src={LOGO} alt="Logo" width={24} height={24} />
                             <h2 className="font-bold">AYSHA</h2>
@@ -38,6 +38,7 @@ export default function Nav() {
                         <div className="gap-10 hidden md:flex">
                             <Link href="/about">About Me</Link>
                             <Link href="/projectes">Projectes</Link>
+                            <Link href="/posts">Posts</Link>
                             <Link href="/contact">Contact</Link>
                         </div>
                         <div className="gap-10 hidden items-center md:flex">
@@ -64,6 +65,7 @@ export default function Nav() {
                             <div className='pb-5 flex flex-col gap-2 border-b-2 w-3/4'>
                                 <Link onClick={() => { setOpenList(false) }} href="/about">About Me</Link>
                                 <Link onClick={() => { setOpenList(false) }} href="/projectes">Projectes</Link>
+                                <Link onClick={() => { setOpenList(false) }} href="/posts">Posts</Link>
                                 <Link onClick={() => { setOpenList(false) }} href="/contact">Contact</Link>
                             </div>
                             <div className='font-bold'>Welcom to my page</div>

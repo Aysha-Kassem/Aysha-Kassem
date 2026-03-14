@@ -1,41 +1,28 @@
-export default function AboutMe() {
+export default function AboutMe({ content = {} }) {
+  const title = content.about_title || "About Me.";
+  const roleLine =
+    content.about_role || "I'm Aysha Kassem and Web Designer & Developer";
+  const paragraphOne =
+    content.about_paragraph_1 ||
+    "Hello! I'm Aysha Kassem, a Computer Engineering student and a passionate Full Stack Web Developer. I love crafting interfaces that feel effortless and are built with clean, maintainable code.";
+  const paragraphTwo =
+    content.about_paragraph_2 ||
+    "I work mainly with HTML5, CSS3, Bootstrap, Tailwind, JavaScript, and React. I collaborate closely with design and backend teams to ship fast, responsive, and elegant products.";
   return (
     <div className="grid gap-4">
       <div>
         <h3 className="font-bold text-3xl text-zinc-900 dark:text-zinc-200">
-          About Me.
+          {title}
         </h3>
         <h3 className="font-bold flex flex-col lg:flex-row gap-1 text-zinc-600 dark:text-zinc-400">
-          I'm Aysha Kassem and{" "}
-          <div className="text-zinc-800 dark:text-zinc-300">
-            Web Designer & Developer
-          </div>
+          {roleLine}
         </h3>
         <hr />
       </div>
       <div className="text-zinc-600 dark:text-zinc-400">
         <div className="text-sm grid gap-3">
-          <p className="md:pr-3">
-            Hello! I'm Aysha Kassem, I'm Computer Engneering, a passionate and
-            creative <strong>Full Stack Web Developer</strong>{" "}
-            <span className="hidden">Full Stack</span>. I thrive on finding
-            innovative solutions to enhance user experiences and improve the
-            quality of digital interfaces. <br /> With my extensive experience
-            in front-end <span className="hidden">and back-end</span>
-            development, I specialize in translating creative designs into
-            realistic and effective user experiences. I collaborate closely with
-            UI UX designers <span>and Back-End</span> development teams to
-            ensure seamless integration and outstanding performance.
-          </p>
-          <p className="md:pr-3">
-            I possess strong skills in modern web technologies such as{" "}
-            <strong>HTML5, CSS3, bootstrap, tailwaind, and JavaScript</strong>,
-            and have broad experience with popular frameworks like{" "}
-            <strong>ReactJS</strong>
-            <span className="hidden">,In the back-end my experience ?????</span>
-            . I adhere to a clean coding style, ensuring optimal performance and
-            responsiveness in applications.
-          </p>
+          <p>{paragraphOne}</p>
+          <p>{paragraphTwo}</p>
         </div>
       </div>
     </div>

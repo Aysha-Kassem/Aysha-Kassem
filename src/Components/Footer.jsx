@@ -16,7 +16,7 @@ export default function Footer() {
                     <a href="https://www.instagram.com/aish5.9?igsh=MTRkMXluZGUwOHl3OA==" target="_blank" rel="noreferrer" aria-label="Instagram">
                         <IoLogoInstagram />
                     </a>
-                    <a href="https://www.linkedin.com/in/aysha-kassem-b137371b0?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" rel="noreferrer" aria-label="LinkedIn">
+                    <a href="https://www.linkedin.com/in/aysha-kassem-111827313/" target="_blank" rel="noreferrer" aria-label="LinkedIn">
                         <CiLinkedin />
                     </a>
                     <a href="https://www.facebook.com/shoshokassem59?mibextid=ZbWKwL" target="_blank" rel="noreferrer" aria-label="Facebook">

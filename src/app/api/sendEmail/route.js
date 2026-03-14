@@ -13,6 +13,13 @@ const transporter = nodemailer.createTransport({
 
 export async function POST(request) {
   try {
+    if (!process.env.GMAIL_USER || !process.env.GMAIL_PASS) {
+      return NextResponse.json(
+        { error: "Email service is not configured." },
+        { status: 500 }
+      );
+    }
+
     const { fullName, email, phone, subject, message } = await request.json();
 
     if (!fullName || !email || !phone || !subject || !message) {
@@ -25,7 +32,7 @@ export async function POST(request) {
     const mailOptions = {
       from: process.env.GMAIL_USER,
       replyTo: email,
-      to: process.env.GMAIL_USER,
+      to: process.env.CONTACT_TO_EMAIL || process.env.GMAIL_USER,
       subject: `New Contact Form Submission: ${subject}`,
       text: `Full Name: ${fullName}\nEmail: ${email}\nPhone: ${phone}\nSubject: ${subject}\nMessage: ${message}`,
     };
