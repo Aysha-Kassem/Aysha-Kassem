@@ -14,7 +14,7 @@ export default function Services({ services = [] }) {
       </div>
       {services.length === 0 ? (
         <p className="text-sm text-zinc-600 dark:text-zinc-400">
-          No services yet. Add them from the admin dashboard.
+          No services yet. Add them to your database.
         </p>
       ) : null}
       <div className="grid gap-5 lg:grid-cols-2">

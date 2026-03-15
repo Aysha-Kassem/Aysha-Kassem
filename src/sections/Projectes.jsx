@@ -23,53 +23,60 @@ export default async function Projectes() {
       </div>
       {projects.length === 0 ? (
         <p className="text-sm text-zinc-600 dark:text-zinc-400">
-          No projects yet. Add them from the admin dashboard.
+          No projects yet. Add them to your database.
         </p>
       ) : null}
-      <div className="flex flex-wrap justify-center items-center gap-5">
+      <div className="grid gap-6 md:grid-cols-2">
         {projects.map((project) => (
-          <div
+          <article
             key={project.id}
-            className="text-center shadow-lg dark:shadow-zinc-700 w-72 relative group overflow-hidden rounded-2xl bg-white/80 dark:bg-zinc-900/50"
+            className="group relative rounded-2xl border border-zinc-200 dark:border-zinc-700 bg-white/80 dark:bg-zinc-900/50 p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
           >
-            <img
-              src={project.image_url || "/icon.png"}
-              alt={project.title}
-              className="h-44 w-full object-cover"
-            />
-            <div className="absolute left-0 right-0 bottom-0 top-0 p-5 bg-zinc-900 bg-opacity-85 dark:bg-zinc-200 dark:bg-opacity-90 text-white dark:text-black grid items-center opacity-0 group-hover:opacity-100 transition">
+            <div className="flex items-start justify-between gap-3">
               <div className="space-y-2">
-                <h6 className="font-bold text-xs">
-                  Project Name: {project.title}.
-                </h6>
-                <p className="text-[10px] leading-relaxed">
-                  {project.description}
-                </p>
+                <div className="text-xs uppercase tracking-[0.3em] text-emerald-600 dark:text-emerald-400">
+                  Project
+                </div>
+                <h4 className="text-lg font-semibold text-zinc-900 dark:text-zinc-100">
+                  {project.title}
+                </h4>
               </div>
-              <div className="flex gap-5 justify-center items-center">
-                {project.live_url ? (
-                  <a
-                    href={project.live_url}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label={`View ${project.title}`}
-                  >
-                    <IoMdEye />
-                  </a>
-                ) : null}
-                {project.repo_url ? (
-                  <a
-                    href={project.repo_url}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label={`Open ${project.title} on GitHub`}
-                  >
-                    <FaGithub />
-                  </a>
-                ) : null}
+              <div className="rounded-full border border-emerald-200/60 dark:border-emerald-500/30 p-2 text-emerald-600 dark:text-emerald-400">
+                <GoProjectSymlink />
               </div>
             </div>
-          </div>
+            {project.description ? (
+              <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed mt-3">
+                {project.description}
+              </p>
+            ) : null}
+            <div className="flex flex-wrap gap-2 mt-5">
+              {project.live_url ? (
+                <a
+                  href={project.live_url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full border border-zinc-200 dark:border-zinc-700 px-3 py-1 text-xs font-semibold text-zinc-700 dark:text-zinc-200 hover:border-emerald-400 hover:text-emerald-600"
+                  aria-label={`View ${project.title}`}
+                >
+                  <IoMdEye />
+                  Live
+                </a>
+              ) : null}
+              {project.repo_url ? (
+                <a
+                  href={project.repo_url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full border border-zinc-200 dark:border-zinc-700 px-3 py-1 text-xs font-semibold text-zinc-700 dark:text-zinc-200 hover:border-emerald-400 hover:text-emerald-600"
+                  aria-label={`Open ${project.title} on GitHub`}
+                >
+                  <FaGithub />
+                  GitHub
+                </a>
+              ) : null}
+            </div>
+          </article>
         ))}
       </div>
       <h5 className="text-zinc-700 dark:text-zinc-300 text-sm flex justify-center items-center flex-col md:flex-row md:gap-3">

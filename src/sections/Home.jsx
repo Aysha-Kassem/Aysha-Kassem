@@ -4,7 +4,6 @@ import Contact from "./Contact";
 import Projectes from "./Projectes";
 import PostsPreview from "./PostsPreview";
 import { getContentBlocks } from "../lib/data";
-import AdminPanel from "./AdminPanel";
 
 export default async function Home() {
   const content = await getContentBlocks();
@@ -20,7 +19,6 @@ export default async function Home() {
       <PostsPreview />
       <hr />
       <Contact content={content} />
-      <AdminPanel />
     </div>
   );
 }

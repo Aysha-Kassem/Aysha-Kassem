@@ -9,7 +9,7 @@ export default async function PostsList({ limit }) {
     <div className="grid gap-6">
       {visible.length === 0 ? (
         <p className="text-sm text-zinc-600 dark:text-zinc-400">
-          No posts yet. Add your first post from the admin dashboard.
+          No posts yet. Add your first post to your database.
         </p>
       ) : null}
       <div className="grid gap-6 md:grid-cols-2">

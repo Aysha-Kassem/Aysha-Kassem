@@ -17,7 +17,7 @@ export default function Skills({ skills = [] }) {
       </h3>
       {categories.length === 0 ? (
         <p className="text-sm text-zinc-600 dark:text-zinc-400">
-          No skills added yet. Add your skills from the admin dashboard.
+          No skills added yet. Add your skills to your database.
         </p>
       ) : null}
       <div className="grid gap-6">
