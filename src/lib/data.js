@@ -53,8 +53,19 @@ export async function getProjects() {
   const response = await supabase
     .from("projects")
     .select("*")
-    .order("order", { ascending: true });
-  return safeData(response);
+    .order("created_at", { ascending: false });
+  const items = safeData(response);
+  const pinnedIndex = items.findIndex((item) =>
+    (item.title || "").toLowerCase().includes("fall detection system")
+  );
+  if (pinnedIndex === -1) {
+    return items.map((item) => ({ ...item, isPinned: false }));
+  }
+  const pinned = { ...items[pinnedIndex], isPinned: true };
+  const rest = items
+    .filter((_, index) => index !== pinnedIndex)
+    .map((item) => ({ ...item, isPinned: false }));
+  return [pinned, ...rest];
 }
 
 export async function getPosts() {

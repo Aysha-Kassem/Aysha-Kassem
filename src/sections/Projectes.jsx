@@ -14,11 +14,11 @@ export default async function Projectes() {
           Projects
         </p>
         <h1 className="text-3xl font-semibold text-[var(--text)] flex items-center gap-2">
-          Web Projects <GoProjectSymlink />
+          Projects <GoProjectSymlink />
         </h1>
         <p className="text-sm text-[var(--muted)] max-w-2xl">
-          A curated selection of web projects showing UI craft, performance
-          focus, and responsive layouts.
+          A curated selection of web, mobile, and IoT projects that showcase my
+          end-to-end delivery.
         </p>
       </div>
       {projects.length === 0 ? (
@@ -34,8 +34,13 @@ export default async function Projectes() {
           >
             <div className="flex items-start justify-between gap-3">
               <div className="space-y-2">
-                <div className="text-xs uppercase tracking-[0.35em] text-[var(--muted)]">
-                  Featured
+                <div className="flex flex-wrap items-center gap-2 text-xs uppercase tracking-[0.35em] text-[var(--muted)]">
+                  <span>Featured</span>
+                  {project.isPinned ? (
+                    <span className="rounded-full bg-[var(--accent-soft)] px-2 py-1 text-[0.6rem] tracking-[0.2em] text-[var(--accent)]">
+                      Pinned
+                    </span>
+                  ) : null}
                 </div>
                 <h4 className="text-lg font-semibold text-[var(--text)]">
                   {project.title}

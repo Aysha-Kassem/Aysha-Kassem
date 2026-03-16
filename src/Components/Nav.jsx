@@ -32,11 +32,11 @@ export default function Nav() {
                 height={24}
               />
             </span>
-            <span className="hidden flex-col leading-tight sm:flex">
-              <span className="text-[0.7rem] uppercase tracking-[0.35em] text-[var(--muted)]">
+            <span className="flex flex-col leading-tight">
+              <span className="text-[0.65rem] uppercase tracking-[0.3em] text-[var(--muted)] sm:text-[0.7rem] sm:tracking-[0.35em]">
                 Aysha
               </span>
-              <span className="text-sm font-semibold text-[var(--text)]">
+              <span className="text-xs font-semibold text-[var(--text)] sm:text-sm">
                 Portfolio
               </span>
             </span>
