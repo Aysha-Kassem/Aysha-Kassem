@@ -9,21 +9,17 @@ export default function AboutMe({ content = {} }) {
     content.about_paragraph_2 ||
     "I work mainly with HTML5, CSS3, Bootstrap, Tailwind, JavaScript, and React. I collaborate closely with design and backend teams to ship fast, responsive, and elegant products.";
   return (
-    <div className="grid gap-4">
-      <div>
-        <h3 className="font-bold text-3xl text-zinc-900 dark:text-zinc-200">
-          {title}
-        </h3>
-        <h3 className="font-bold flex flex-col lg:flex-row gap-1 text-zinc-600 dark:text-zinc-400">
-          {roleLine}
-        </h3>
-        <hr />
+    <div className="grid gap-5 rounded-3xl border border-[var(--border)] bg-[var(--surface)]/90 p-6 shadow-sm">
+      <div className="space-y-2">
+        <p className="text-xs uppercase tracking-[0.35em] text-[var(--accent)]">
+          About
+        </p>
+        <h3 className="text-3xl font-semibold text-[var(--text)]">{title}</h3>
+        <p className="text-sm font-semibold text-[var(--muted)]">{roleLine}</p>
       </div>
-      <div className="text-zinc-600 dark:text-zinc-400">
-        <div className="text-sm grid gap-3">
-          <p>{paragraphOne}</p>
-          <p>{paragraphTwo}</p>
-        </div>
+      <div className="grid gap-3 text-sm text-[var(--muted)] leading-relaxed">
+        <p>{paragraphOne}</p>
+        <p>{paragraphTwo}</p>
       </div>
     </div>
   );

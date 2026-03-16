@@ -4,16 +4,18 @@ export default function Services({ services = [] }) {
   return (
     <div className="grid gap-5">
       <div className="space-y-2">
-        <h3 className="font-bold text-2xl text-zinc-900 dark:text-zinc-200">
-          Services. <hr />
+        <p className="text-xs uppercase tracking-[0.35em] text-[var(--accent)]">
+          Services
+        </p>
+        <h3 className="text-2xl font-semibold text-[var(--text)]">
+          How I Can Help
         </h3>
-        <p className="text-zinc-700 dark:text-zinc-300 text-sm">
-          Crafting web experiences with a balance of aesthetics, clarity, and
-          performance.
+        <p className="text-sm text-[var(--muted)]">
+          Crafted frontend experiences focused on clarity, speed, and polish.
         </p>
       </div>
       {services.length === 0 ? (
-        <p className="text-sm text-zinc-600 dark:text-zinc-400">
+        <p className="text-sm text-[var(--muted)]">
           No services yet. Add them to your database.
         </p>
       ) : null}
@@ -23,15 +25,20 @@ export default function Services({ services = [] }) {
           return (
             <div
               key={service.id}
-              className="p-5 flex flex-col gap-3 justify-center items-start border border-zinc-200 dark:border-zinc-700 text-sm rounded-xl bg-white/80 dark:bg-zinc-900/40 shadow-sm"
+              className="group relative overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)]/90 p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
             >
-              <Icon className="size-6 text-emerald-600 dark:text-emerald-400" />
-              <h4 className="text-zinc-900 dark:text-zinc-200 font-semibold">
-                {service.title}
-              </h4>
-              <p className="text-zinc-700 dark:text-zinc-400">
-                {service.description}
-              </p>
+              <div className="absolute -right-10 -top-10 h-24 w-24 rounded-full bg-[var(--accent-soft)]/40 blur-2xl" />
+              <div className="relative grid gap-3">
+                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--surface-muted)] text-[var(--accent)]">
+                  <Icon className="size-6" />
+                </span>
+                <h4 className="text-lg font-semibold text-[var(--text)]">
+                  {service.title}
+                </h4>
+                <p className="text-sm text-[var(--muted)] leading-relaxed">
+                  {service.description}
+                </p>
+              </div>
             </div>
           );
         })}

@@ -11,13 +11,13 @@ export default async function Home() {
   return (
     <div className="grid gap-20">
       <Header content={content} />
-      <hr />
+      <div className="h-px w-full bg-[var(--border)]" />
       <About content={content} />
-      <hr />
+      <div className="h-px w-full bg-[var(--border)]" />
       <Projectes />
-      <hr />
+      <div className="h-px w-full bg-[var(--border)]" />
       <PostsPreview />
-      <hr />
+      <div className="h-px w-full bg-[var(--border)]" />
       <Contact content={content} />
     </div>
   );

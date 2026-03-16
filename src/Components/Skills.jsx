@@ -12,36 +12,45 @@ export default function Skills({ skills = [] }) {
 
   return (
     <div className="grid gap-6">
-      <h3 className="font-bold text-2xl text-zinc-900 dark:text-zinc-200">
-        Skills. <hr />
-      </h3>
+      <div className="space-y-2">
+        <p className="text-xs uppercase tracking-[0.35em] text-[var(--accent)]">
+          Skills
+        </p>
+        <h3 className="text-2xl font-semibold text-[var(--text)]">
+          Skills and Tooling
+        </h3>
+        <p className="text-sm text-[var(--muted)]">
+          A structured snapshot of the tools and technologies I use.
+        </p>
+      </div>
       {categories.length === 0 ? (
-        <p className="text-sm text-zinc-600 dark:text-zinc-400">
+        <p className="text-sm text-[var(--muted)]">
           No skills added yet. Add your skills to your database.
         </p>
       ) : null}
       <div className="grid gap-6">
         {categories.map((category) => (
-          <div key={category} className="grid gap-3">
-            <h4 className="text-zinc-700 dark:text-zinc-300 font-semibold">
+          <div
+            key={category}
+            className="rounded-2xl border border-[var(--border)] bg-[var(--surface)]/90 p-5 shadow-sm"
+          >
+            <h4 className="text-sm font-semibold uppercase tracking-[0.2em] text-[var(--muted)]">
               {category}
             </h4>
-            <div className="flex flex-wrap gap-3">
+            <div className="mt-4 flex flex-wrap gap-3">
               {grouped[category].map((skill) => {
                 const Icon = iconMap[skill.icon_key] || null;
                 return (
                   <div
                     key={skill.id}
-                    className="p-3 w-32 h-20 flex flex-col justify-center items-center border border-zinc-200 dark:border-zinc-600 rounded-md gap-2 bg-white/70 dark:bg-zinc-900/40"
+                    className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface-muted)] px-3 py-2 text-xs font-semibold text-[var(--text)]"
                   >
                     {Icon ? (
-                      <Icon className="size-5 text-zinc-700 dark:text-zinc-300" />
+                      <Icon className="size-4 text-[var(--accent)]" />
                     ) : (
-                      <div className="size-5 rounded-full bg-zinc-200 dark:bg-zinc-700" />
+                      <div className="size-2 rounded-full bg-[var(--accent)]" />
                     )}
-                    <h5 className="text-zinc-600 dark:text-zinc-400 text-xs font-medium text-center">
-                      {skill.title}
-                    </h5>
+                    <span>{skill.title}</span>
                   </div>
                 );
               })}

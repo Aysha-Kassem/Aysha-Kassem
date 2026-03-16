@@ -2,65 +2,73 @@ import { iconMap } from "../lib/icon-map";
 
 export default function Education({ items = [] }) {
   return (
-    <div className="grid gap-5 max-w-2xl">
-      <div className="space-y-1">
-        <h3 className="font-bold text-2xl text-zinc-900 dark:text-zinc-200">
-          Education and Experience. <hr />
+    <div className="grid gap-5">
+      <div className="space-y-2">
+        <p className="text-xs uppercase tracking-[0.35em] text-[var(--accent)]">
+          Education
+        </p>
+        <h3 className="text-2xl font-semibold text-[var(--text)]">
+          Education and Experience
         </h3>
-        <p className="text-sm text-zinc-600 dark:text-zinc-400">
-          Each item is displayed separately with its certificate on the side.
+        <p className="text-sm text-[var(--muted)]">
+          A feed-style layout (like a Facebook post). If an item has an image,
+          it will be shown.
         </p>
       </div>
 
       {items.length === 0 ? (
-        <p className="text-sm text-zinc-600 dark:text-zinc-400">
+        <p className="text-sm text-[var(--muted)]">
           No education items yet. Add them to your database.
         </p>
       ) : null}
 
-      <div className="grid gap-4">
+      <div className="grid gap-4 lg:grid-cols-2 lg:items-start">
         {items.map((item) => {
           const Icon = iconMap[item.icon_key] || null;
           return (
             <article
               key={item.id}
-              className="rounded-2xl border border-zinc-200 dark:border-zinc-700 bg-white/80 dark:bg-zinc-900/50 p-5 shadow-sm"
+              className="rounded-2xl border border-[var(--border)] bg-[var(--surface)]/95 p-5 shadow-sm"
             >
-              <div
-                className={`grid gap-4 ${item.image_url ? "md:grid-cols-[1fr_140px]" : ""}`}
-              >
-                <div className="space-y-2">
-                  <div className="text-xs uppercase tracking-[0.2em] text-emerald-600 dark:text-emerald-400">
-                    {item.date_range}
-                  </div>
-                  <h4 className="text-lg font-semibold text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
-                    {Icon ? (
-                      <Icon className="text-emerald-600 dark:text-emerald-400" />
+              <div className="flex items-start gap-3">
+                <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[var(--accent-soft)] text-[var(--accent)]">
+                  {Icon ? <Icon className="text-xl" /> : null}
+                </div>
+                <div className="flex-1">
+                  <div className="flex flex-wrap items-center gap-2 text-xs text-[var(--muted)]">
+                    {item.isPinned ? (
+                      <span className="rounded-full bg-[var(--accent-soft)] px-2 py-1 text-[var(--accent)]">
+                        Pinned
+                      </span>
                     ) : null}
+                    {item.date_range ? <span>{item.date_range}</span> : null}
+                  </div>
+                  <h4 className="mt-1 text-base font-semibold text-[var(--text)]">
                     {item.title}
                   </h4>
                   {item.subtitle ? (
-                    <div className="text-sm text-zinc-700 dark:text-zinc-300 font-medium">
+                    <p className="text-sm text-[var(--muted)]">
                       {item.subtitle}
-                    </div>
-                  ) : null}
-                  {item.description ? (
-                    <p className="text-sm text-zinc-600 dark:text-zinc-400">
-                      {item.description}
                     </p>
                   ) : null}
                 </div>
-
-                {item.image_url ? (
-                  <div className="flex md:justify-end">
-                    <img
-                      src={item.image_url}
-                      alt={`${item.title} certificate`}
-                      className="h-28 w-28 rounded-xl object-cover border border-zinc-200 dark:border-zinc-700 bg-white"
-                    />
-                  </div>
-                ) : null}
               </div>
+
+              {item.description ? (
+                <p className="mt-3 text-sm text-[var(--muted)] leading-relaxed">
+                  {item.description}
+                </p>
+              ) : null}
+
+              {item.image_url ? (
+                <div className="mt-4 overflow-hidden rounded-xl border border-[var(--border)]">
+                  <img
+                    src={item.image_url}
+                    alt={`${item.title} certificate`}
+                    className="h-56 w-full object-cover"
+                  />
+                </div>
+              ) : null}
             </article>
           );
         })}

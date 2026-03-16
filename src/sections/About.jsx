@@ -1,7 +1,6 @@
 import AboutMe from "../Components/AboutMe";
 import Education from "../Components/Education";
 import Skills from "../Components/Skills";
-import Social from "../Components/Social";
 import Services from "../Components/Services";
 import { getEducation, getServices, getSkills } from "../lib/data";
 
@@ -14,13 +13,14 @@ export default async function About({ content = {} }) {
 
   return (
     <div className="grid gap-16">
-      <div className="grid justify-start items-start gap-16 md:grid-cols-2">
+      <div className="grid gap-10">
         <AboutMe content={content} />
         <Education items={education} />
+      </div>
+      <div className="grid gap-10">
         <Skills skills={skills} />
         <Services services={services} />
       </div>
-      <Social />
     </div>
   );
 }

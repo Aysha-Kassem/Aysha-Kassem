@@ -4,6 +4,7 @@ import { useState } from "react";
 import { MdOutlineEmail } from "react-icons/md";
 import { FaWhatsapp } from "react-icons/fa";
 import { IoIosShareAlt } from "react-icons/io";
+import Social from "../Components/Social";
 
 const fields = [
   { name: "fullName", label: "Full Name", type: "text", autoComplete: "name" },
@@ -66,54 +67,63 @@ export default function Contact({ content = {} }) {
   };
 
   return (
-    <div className="grid md:grid-cols-2 gap-5">
-      {/* Left Section */}
-      <div className="md:py-32 flex flex-col gap-5">
-        <h3 className="font-bold text-3xl text-black dark:text-white">
-          {heading} <hr className="size-2/3" />
-        </h3>
-        <div className="grid gap-5">
-          <div>
-            <h3 className="text-lg text-zinc-800 dark:text-zinc-300 font-bold">
-              {subheading}
-            </h3>
-            <p className="text-zinc-700 dark:text-zinc-500 flex items-center gap-1">
-              <IoIosShareAlt />
-              {intro}
-            </p>
-            <p className="text-sm max-w-md text-zinc-600 dark:text-zinc-400">
-              {body}
-            </p>
-          </div>
-          <div>
-            <h1 className="font-bold text-lg text-zinc-900 dark:text-zinc-200">
+    <div className="grid gap-8 lg:grid-cols-[1fr_1.1fr]">
+      <div className="grid gap-6">
+        <div className="space-y-3">
+          <p className="text-xs uppercase tracking-[0.35em] text-[var(--accent)]">
+            Contact
+          </p>
+          <h3 className="text-3xl font-semibold text-[var(--text)]">
+            {heading}
+          </h3>
+          <p className="text-sm font-semibold text-[var(--text)]">
+            {subheading}
+          </p>
+          <p className="text-sm text-[var(--muted)] flex items-center gap-2">
+            <IoIosShareAlt className="text-[var(--accent)]" />
+            {intro}
+          </p>
+          <p className="text-sm text-[var(--muted)] max-w-md">{body}</p>
+        </div>
+        <div className="grid gap-4">
+          <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)]/90 p-4">
+            <h4 className="text-sm font-semibold text-[var(--text)]">
               Contact details
-            </h1>
-            <div className="text-zinc-600 dark:text-zinc-400">
-              <h3 className="flex items-center gap-2">
-                <MdOutlineEmail />
+            </h4>
+            <div className="mt-3 grid gap-2 text-sm text-[var(--muted)]">
+              <span className="flex items-center gap-2">
+                <MdOutlineEmail className="text-[var(--accent)]" />
                 {contactEmail}
-              </h3>
-              <h3 className="flex items-center gap-2">
-                <FaWhatsapp />
+              </span>
+              <span className="flex items-center gap-2">
+                <FaWhatsapp className="text-[var(--accent)]" />
                 {contactPhone}
-              </h3>
+              </span>
             </div>
+          </div>
+          <Social />
+          <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-muted)] p-4 text-sm text-[var(--muted)]">
+            Available for freelance work, collaborations, and remote roles.
           </div>
         </div>
       </div>
 
-      {/* Right Section - Contact Form */}
       <form
         onSubmit={handleSubmit}
-        className="bg-white dark:bg-gray-800 text-zinc-900 dark:text-zinc-200 rounded-lg flex flex-col gap-7 p-5 shadow-lg"
+        className="rounded-3xl border border-[var(--border)] bg-[var(--surface)]/90 p-6 shadow-lg"
       >
-        <h1 className="font-bold text-xl">Contact Form</h1>
+        <div className="space-y-2">
+          <h1 className="text-xl font-semibold text-[var(--text)]">
+            Contact Form
+          </h1>
+          <p className="text-sm text-[var(--muted)]">
+            Share a few details and I will reply quickly.
+          </p>
+        </div>
 
-        {/* Error Message */}
         {error ? (
           <div
-            className="bg-red-100 border-red-400 text-red-700 p-3 rounded"
+            className="mt-4 rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-700"
             role="alert"
             aria-live="polite"
           >
@@ -121,10 +131,9 @@ export default function Contact({ content = {} }) {
           </div>
         ) : null}
 
-        {/* Success Message */}
         {success ? (
           <div
-            className="bg-green-100 border-green-400 text-green-700 p-3 rounded"
+            className="mt-4 rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-700"
             role="status"
             aria-live="polite"
           >
@@ -132,33 +141,43 @@ export default function Contact({ content = {} }) {
           </div>
         ) : null}
 
-        <div className="flex flex-col gap-5">
+        <div className="mt-6 grid gap-4">
           {fields.map((field) => (
-            <div key={field.name} className="flex flex-col">
-              <label htmlFor={field.name}>{field.label}</label>
+            <div key={field.name} className="grid gap-2">
+              <label
+                htmlFor={field.name}
+                className="text-sm font-medium text-[var(--text)]"
+              >
+                {field.label}
+              </label>
               <input
                 id={field.name}
                 name={field.name}
                 type={field.type}
                 autoComplete={field.autoComplete}
-                className="rounded-lg bg-gray-100 p-3"
+                className="rounded-xl border border-[var(--border)] bg-[var(--surface-muted)] px-4 py-3 text-sm text-[var(--text)] outline-none focus:border-[var(--accent)] focus:ring-2 focus:ring-[var(--accent)]/30"
                 required
               />
             </div>
           ))}
-          <div className="flex flex-col">
-            <label htmlFor="message">Message</label>
+          <div className="grid gap-2">
+            <label
+              htmlFor="message"
+              className="text-sm font-medium text-[var(--text)]"
+            >
+              Message
+            </label>
             <textarea
               id="message"
               name="message"
-              className="rounded-lg bg-gray-100 p-3 h-36"
+              className="h-36 rounded-xl border border-[var(--border)] bg-[var(--surface-muted)] px-4 py-3 text-sm text-[var(--text)] outline-none focus:border-[var(--accent)] focus:ring-2 focus:ring-[var(--accent)]/30"
               required
             />
           </div>
           <button
             type="submit"
             disabled={isSubmitting}
-            className="bg-black hover:bg-gray-700 text-white rounded-lg p-3 disabled:opacity-60 disabled:cursor-not-allowed"
+            className="rounded-full bg-[var(--accent)] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[var(--accent-strong)] disabled:cursor-not-allowed disabled:opacity-60"
           >
             {isSubmitting ? "Sending..." : "Send Message"}
           </button>

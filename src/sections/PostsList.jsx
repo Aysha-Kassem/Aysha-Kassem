@@ -8,7 +8,7 @@ export default async function PostsList({ limit }) {
   return (
     <div className="grid gap-6">
       {visible.length === 0 ? (
-        <p className="text-sm text-zinc-600 dark:text-zinc-400">
+        <p className="text-sm text-[var(--muted)]">
           No posts yet. Add your first post to your database.
         </p>
       ) : null}
@@ -18,26 +18,31 @@ export default async function PostsList({ limit }) {
             <Link
               key={post.id}
               href={`/posts/${post.slug}`}
-              className="group rounded-2xl border border-zinc-200 dark:border-zinc-700 overflow-hidden bg-white/80 dark:bg-zinc-900/50 shadow-sm"
+              className="group overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)]/90 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
             >
-              <div className="h-40 overflow-hidden">
-                <img
-                  src={post.cover_image_url || "/icon.png"}
-                  alt={post.title}
-                  className="h-40 w-full object-cover transition duration-300 group-hover:scale-105"
-                />
+              <div className="relative h-40 overflow-hidden">
+                {post.cover_image_url ? (
+                  <img
+                    src={post.cover_image_url}
+                    alt={post.title}
+                    className="h-40 w-full object-cover transition duration-300 group-hover:scale-105"
+                  />
+                ) : (
+                  <div className="h-40 w-full bg-[linear-gradient(135deg,rgba(15,118,110,0.25),rgba(245,158,11,0.25))]" />
+                )}
+                <div className="absolute inset-0 bg-gradient-to-t from-[var(--bg)]/70 via-transparent to-transparent" />
               </div>
-              <div className="p-5 grid gap-2">
-                <div className="text-xs uppercase tracking-[0.2em] text-emerald-600 dark:text-emerald-400">
+              <div className="grid gap-2 p-5">
+                <div className="text-xs uppercase tracking-[0.35em] text-[var(--muted)]">
                   {post.category || "Story"}
                 </div>
-                <h3 className="text-lg font-semibold text-zinc-900 dark:text-zinc-100">
+                <h3 className="text-lg font-semibold text-[var(--text)]">
                   {post.title}
                 </h3>
-                <p className="text-sm text-zinc-600 dark:text-zinc-400 max-h-16 overflow-hidden">
+                <p className="text-sm text-[var(--muted)] max-h-16 overflow-hidden">
                   {post.summary || post.content?.slice(0, 120)}
                 </p>
-                <span className="text-xs text-zinc-500">
+                <span className="text-xs text-[var(--muted)]">
                   {post.published_at || ""}
                 </span>
               </div>

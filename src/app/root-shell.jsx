@@ -10,20 +10,32 @@ export default function RootShell({ children }) {
 
   return (
     <div className={`${darkMode ? "dark" : ""} relative`}>
-      <div className="relative min-h-svh bg-[#f7f2ed] dark:bg-[#0c1117] text-zinc-900 dark:text-zinc-100 transition-colors overflow-hidden">
+      <div
+        className="relative min-h-svh overflow-hidden bg-[var(--bg)] text-[var(--text)] transition-colors [--bg:#f7f2ea] [--surface:#fffaf4] [--surface-muted:#f1e9de] [--border:#e6dbcf] [--text:#1f2933] [--muted:#5f6c7b] [--accent:#0f766e] [--accent-strong:#0d9488] [--accent-soft:#ccfbf1] [--accent-warm:#f59e0b] dark:[--bg:#0b0f14] dark:[--surface:#111827] dark:[--surface-muted:#0f172a] dark:[--border:#1f2937] dark:[--text:#f8fafc] dark:[--muted:#94a3b8] dark:[--accent:#5eead4] dark:[--accent-strong:#2dd4bf] dark:[--accent-soft:#134e4a] dark:[--accent-warm:#fbbf24]"
+      >
         <div
           aria-hidden
-          className="pointer-events-none absolute -top-20 -right-10 h-64 w-64 rounded-full bg-emerald-300/40 blur-3xl dark:bg-emerald-500/20"
+          className="pointer-events-none absolute -top-24 -right-16 h-72 w-72 rounded-full bg-[var(--accent-soft)]/70 blur-3xl dark:bg-[var(--accent-soft)]/30"
         />
         <div
           aria-hidden
-          className="pointer-events-none absolute top-40 -left-20 h-72 w-72 rounded-full bg-orange-200/40 blur-3xl dark:bg-orange-500/10"
+          className="pointer-events-none absolute top-32 -left-20 h-80 w-80 rounded-full bg-amber-200/40 blur-3xl dark:bg-amber-500/10"
+        />
+        <div
+          aria-hidden
+          className="pointer-events-none absolute bottom-0 left-1/3 h-72 w-72 rounded-full bg-teal-200/40 blur-3xl dark:bg-teal-500/10"
+        />
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(800px_circle_at_85%_20%,rgba(13,148,136,0.08),transparent_55%)]"
         />
         <Nav />
-        <main className="relative mt-5 p-6 md:p-12 lg:px-20">{children}</main>
+        <main className="relative mt-8 px-6 pb-20 md:px-10 lg:px-16">
+          <div className="mx-auto w-full max-w-6xl">{children}</div>
+        </main>
         <Footer />
       </div>
-      <div className="fixed right-5 bottom-5 bg-zinc-900 dark:bg-zinc-200 text-zinc-200 dark:text-zinc-900 rounded-full text-xl p-2 shadow-lg">
+      <div className="fixed right-5 bottom-5 rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] p-3 text-xl shadow-lg">
         <a
           href="https://wa.me/201096384780"
           target="_blank"

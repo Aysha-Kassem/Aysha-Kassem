@@ -8,21 +8,21 @@ export default async function Projectes() {
   const projects = await getProjects();
 
   return (
-    <div className="grid justify-center gap-5">
-      <div className="space-y-2">
-        <h1 className="font-bold text-3xl text-zinc-900 dark:text-zinc-200">
-          <div className="flex items-center gap-2">
-            Web Projects<GoProjectSymlink />
-          </div>
-          <hr />
+    <div className="grid gap-6">
+      <div className="space-y-3">
+        <p className="text-xs uppercase tracking-[0.35em] text-[var(--accent)]">
+          Projects
+        </p>
+        <h1 className="text-3xl font-semibold text-[var(--text)] flex items-center gap-2">
+          Web Projects <GoProjectSymlink />
         </h1>
-        <h5 className="text-zinc-700 dark:text-zinc-300 text-sm">
-          Exploring the world of projects. <br /> This is just a glimpse of what
-          I bring to the table.
-        </h5>
+        <p className="text-sm text-[var(--muted)] max-w-2xl">
+          A curated selection of web projects showing UI craft, performance
+          focus, and responsive layouts.
+        </p>
       </div>
       {projects.length === 0 ? (
-        <p className="text-sm text-zinc-600 dark:text-zinc-400">
+        <p className="text-sm text-[var(--muted)]">
           No projects yet. Add them to your database.
         </p>
       ) : null}
@@ -30,23 +30,23 @@ export default async function Projectes() {
         {projects.map((project) => (
           <article
             key={project.id}
-            className="group relative rounded-2xl border border-zinc-200 dark:border-zinc-700 bg-white/80 dark:bg-zinc-900/50 p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
+            className="group relative rounded-2xl border border-[var(--border)] bg-[var(--surface)]/90 p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
           >
             <div className="flex items-start justify-between gap-3">
               <div className="space-y-2">
-                <div className="text-xs uppercase tracking-[0.3em] text-emerald-600 dark:text-emerald-400">
-                  Project
+                <div className="text-xs uppercase tracking-[0.35em] text-[var(--muted)]">
+                  Featured
                 </div>
-                <h4 className="text-lg font-semibold text-zinc-900 dark:text-zinc-100">
+                <h4 className="text-lg font-semibold text-[var(--text)]">
                   {project.title}
                 </h4>
               </div>
-              <div className="rounded-full border border-emerald-200/60 dark:border-emerald-500/30 p-2 text-emerald-600 dark:text-emerald-400">
+              <div className="rounded-full border border-[var(--border)] bg-[var(--surface-muted)] p-2 text-[var(--accent)]">
                 <GoProjectSymlink />
               </div>
             </div>
             {project.description ? (
-              <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed mt-3">
+              <p className="text-sm text-[var(--muted)] leading-relaxed mt-3">
                 {project.description}
               </p>
             ) : null}
@@ -56,7 +56,7 @@ export default async function Projectes() {
                   href={project.live_url}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full border border-zinc-200 dark:border-zinc-700 px-3 py-1 text-xs font-semibold text-zinc-700 dark:text-zinc-200 hover:border-emerald-400 hover:text-emerald-600"
+                  className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] px-3 py-1 text-xs font-semibold text-[var(--text)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
                   aria-label={`View ${project.title}`}
                 >
                   <IoMdEye />
@@ -68,7 +68,7 @@ export default async function Projectes() {
                   href={project.repo_url}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full border border-zinc-200 dark:border-zinc-700 px-3 py-1 text-xs font-semibold text-zinc-700 dark:text-zinc-200 hover:border-emerald-400 hover:text-emerald-600"
+                  className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] px-3 py-1 text-xs font-semibold text-[var(--text)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
                   aria-label={`Open ${project.title} on GitHub`}
                 >
                   <FaGithub />
@@ -79,7 +79,7 @@ export default async function Projectes() {
           </article>
         ))}
       </div>
-      <h5 className="text-zinc-700 dark:text-zinc-300 text-sm flex justify-center items-center flex-col md:flex-row md:gap-3">
+      <h5 className="text-[var(--muted)] text-sm flex justify-center items-center flex-col md:flex-row md:gap-3">
         <div className="inline text-center">
           I'm a collaborative team player, comfortable with GitHub{" "}
           <FaGithub className="inline" />.
@@ -88,7 +88,7 @@ export default async function Projectes() {
           href="https://github.com/Aysha-Kassem"
           target="_blank"
           rel="noreferrer"
-          className="font-bold border-b-2 border-black dark:border-white"
+          className="font-semibold border-b-2 border-[var(--text)]"
         >
           Explore my projects for yourself.
         </a>

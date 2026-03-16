@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getPostBySlug } from "../../../lib/data";
 
@@ -17,27 +18,33 @@ export default async function Page({ params }) {
   return (
     <article className="grid gap-8">
       <header className="space-y-3">
-        <div className="text-xs uppercase tracking-[0.3em] text-emerald-600 dark:text-emerald-400">
+        <Link
+          href="/posts"
+          className="text-xs uppercase tracking-[0.35em] text-[var(--accent)]"
+        >
+          ← Back to posts
+        </Link>
+        <div className="text-xs uppercase tracking-[0.35em] text-[var(--muted)]">
           {post.category || "Story"}
         </div>
-        <h1 className="text-3xl font-bold text-zinc-900 dark:text-zinc-200">
+        <h1 className="text-3xl font-semibold text-[var(--text)]">
           {post.title}
         </h1>
-        <p className="text-sm text-zinc-500">{post.published_at}</p>
+        <p className="text-sm text-[var(--muted)]">{post.published_at}</p>
       </header>
       {post.cover_image_url ? (
         <img
           src={post.cover_image_url}
           alt={post.title}
-          className="w-full max-h-[420px] object-cover rounded-2xl"
+          className="w-full max-h-[420px] object-cover rounded-2xl border border-[var(--border)]"
         />
       ) : null}
       {post.summary ? (
-        <p className="text-lg text-zinc-700 dark:text-zinc-300">
+        <p className="text-lg text-[var(--muted)]">
           {post.summary}
         </p>
       ) : null}
-      <div className="grid gap-4 text-zinc-700 dark:text-zinc-300">
+      <div className="grid gap-4 text-[var(--muted)]">
         {paragraphs.length ? (
           paragraphs.map((paragraph, index) => (
             <p key={index}>{paragraph}</p>
