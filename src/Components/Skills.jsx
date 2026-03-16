@@ -28,7 +28,7 @@ export default function Skills({ skills = [] }) {
           No skills added yet. Add your skills to your database.
         </p>
       ) : null}
-      <div className="grid gap-6">
+      <div className="grid gap-6 lg:grid-cols-2 lg:items-start">
         {categories.map((category) => (
           <div
             key={category}

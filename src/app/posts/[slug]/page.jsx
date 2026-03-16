@@ -33,11 +33,13 @@ export default async function Page({ params }) {
         <p className="text-sm text-[var(--muted)]">{post.published_at}</p>
       </header>
       {post.cover_image_url ? (
-        <img
-          src={post.cover_image_url}
-          alt={post.title}
-          className="w-full max-h-[420px] object-cover rounded-2xl border border-[var(--border)]"
-        />
+        <a href={post.cover_image_url} target="_blank" rel="noreferrer">
+          <img
+            src={post.cover_image_url}
+            alt={post.title}
+            className="w-full max-h-[420px] object-cover rounded-2xl border border-[var(--border)]"
+          />
+        </a>
       ) : null}
       {post.summary ? (
         <p className="text-lg text-[var(--muted)]">

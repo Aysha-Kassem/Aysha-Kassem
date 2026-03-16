@@ -72,7 +72,12 @@ export default function Header({ content = {} }) {
 
       <div className="relative">
         <div className="absolute -inset-5 rounded-[32px] border border-[var(--border)] bg-[var(--surface)]/70 rotate-2" />
-        <div className="relative h-80 w-full overflow-hidden rounded-[32px] border border-[var(--border)] shadow-xl">
+        <a
+          href={programing.src}
+          target="_blank"
+          rel="noreferrer"
+          className="relative block h-80 w-full overflow-hidden rounded-[32px] border border-[var(--border)] shadow-xl"
+        >
           <Image
             src={programing}
             alt="programming"
@@ -81,7 +86,7 @@ export default function Header({ content = {} }) {
             className="object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[var(--bg)]/70 via-transparent to-transparent" />
-        </div>
+        </a>
         <div className="absolute -bottom-6 left-6 rounded-2xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3 text-sm text-[var(--muted)] shadow-lg">
           Building thoughtful, accessible web experiences.
         </div>

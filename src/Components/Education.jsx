@@ -61,13 +61,18 @@ export default function Education({ items = [] }) {
               ) : null}
 
               {item.image_url ? (
-                <div className="mt-4 overflow-hidden rounded-xl border border-[var(--border)]">
+                <a
+                  href={item.image_url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="mt-4 block overflow-hidden rounded-xl border border-[var(--border)]"
+                >
                   <img
                     src={item.image_url}
                     alt={`${item.title} certificate`}
                     className="h-56 w-full object-cover"
                   />
-                </div>
+                </a>
               ) : null}
             </article>
           );
