@@ -11,7 +11,8 @@ export default function Services({ services = [] }) {
           How I Can Help
         </h3>
         <p className="text-sm text-[var(--muted)]">
-          Crafted frontend experiences focused on clarity, speed, and polish.
+          End-to-end web development: polished UI, reliable APIs, and solid
+          backend foundations.
         </p>
       </div>
       {services.length === 0 ? (

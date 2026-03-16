@@ -10,14 +10,14 @@
 insert into public.content_blocks (key, value, group_name, "order") values
   ('hero_kicker', 'Full Stack Web Developer', 'hero', 1),
   ('hero_name', 'Aysha Kassem', 'hero', 2),
-  ('hero_subtitle', 'Full Stack Web Developer with a front-end focus. I build modern, responsive, and scalable web apps with React, JavaScript, and Tailwind CSS.', 'hero', 3),
+  ('hero_subtitle', 'Full Stack Web Developer building end-to-end web apps with modern UI, reliable APIs, and scalable back-end services.', 'hero', 3),
   ('hero_badge_1', 'React and Next.js', 'hero', 4),
-  ('hero_badge_2', 'Tailwind CSS', 'hero', 5),
-  ('hero_badge_3', 'REST APIs', 'hero', 6),
+  ('hero_badge_2', 'Node.js & FastAPI', 'hero', 5),
+  ('hero_badge_3', 'REST APIs & Databases', 'hero', 6),
   ('about_title', 'Professional Summary', 'about', 10),
-  ('about_role', 'Full Stack Web Developer (Front-End Focus)', 'about', 11),
-  ('about_paragraph_1', 'Full Stack Web Developer with a strong front-end focus and a background in Computer Engineering. Experienced in building modern, responsive, and scalable web applications using ReactJS, JavaScript, and Tailwind CSS.', 'about', 12),
-  ('about_paragraph_2', 'Collaborates with UI/UX designers and development teams to deliver clean, user-friendly interfaces and optimized performance. Familiar with back-end fundamentals and RESTful APIs for effective front-end and back-end integration. Based in Alexandria, Egypt and open to remote work.', 'about', 13),
+  ('about_role', 'Full Stack Web Developer', 'about', 11),
+  ('about_paragraph_1', 'Full Stack Web Developer with a background in Computer Engineering. Experienced in building modern, responsive, and scalable web applications using ReactJS, JavaScript, and Tailwind CSS, with reliable backend services.', 'about', 12),
+  ('about_paragraph_2', 'Builds end-to-end solutions by combining clean UI with RESTful APIs, databases, and backend logic. Works with Node.js, FastAPI (Python), PHP, MySQL, and Laravel basics. Based in Alexandria, Egypt and open to remote work.', 'about', 13),
   ('contact_heading', 'Contact', 'contact', 20),
   ('contact_subheading', 'Alexandria, Egypt · Open to Remote', 'contact', 21),
   ('contact_intro', 'Lets start a project together.', 'contact', 22),
@@ -39,6 +39,8 @@ insert into public.skills (title, category, icon_key, "order") values
   ('PHP', 'Back-End Development (Beginner)', 'php', 1),
   ('MySQL', 'Back-End Development (Beginner)', 'mysql', 2),
   ('Laravel (Basics)', 'Back-End Development (Beginner)', 'laravel', 3),
+  ('Node.js', 'Back-End Development (Beginner)', 'nodejs', 4),
+  ('FastAPI (Python)', 'Back-End Development (Beginner)', 'fastapi', 5),
   ('Git', 'Tools and Technologies', 'git', 1),
   ('GitHub', 'Tools and Technologies', 'github', 2),
   ('Visual Studio Code', 'Tools and Technologies', 'vscode', 3),
@@ -57,9 +59,10 @@ insert into public.skills (title, category, icon_key, "order") values
 
 insert into public.services (title, description, icon_key, "order") values
   ('Responsive Frontend Development', 'Build modern, responsive interfaces that look great on every device.', 'monitor', 1),
-  ('React and Next.js Applications', 'Develop scalable web apps with clean architecture and reusable components.', 'work', 2),
-  ('UI/UX Collaboration', 'Translate design systems into polished, user-friendly interfaces.', 'monitor', 3),
-  ('API Integration', 'Connect front-end apps with RESTful APIs for full-stack experiences.', 'api', 4);
+  ('Full Stack Web Applications', 'Deliver complete web apps from UI to backend services with clean architecture.', 'work', 2),
+  ('Backend API Development', 'Design and build RESTful APIs using Node.js and FastAPI.', 'api', 3),
+  ('Database & Authentication', 'Set up secure data models, auth flows, and integrations with MySQL and Laravel basics.', 'work', 4),
+  ('UI/UX Collaboration', 'Translate design systems into polished, user-friendly interfaces.', 'monitor', 5);
 
 insert into public.education (title, subtitle, date_range, description, icon_key, "order") values
   ('Bachelor\'s Degree in Computer Engineering', 'Pharos University in Alexandria (PUA) - In collaboration with KTH, Sweden', '2020 - Present', 'GPA: 3.6', 'school', 1),
@@ -69,8 +72,8 @@ insert into public.education (title, subtitle, date_range, description, icon_key
   ('Web Master - Front-End Developer Intern (Remote)', 'Work Experience', 'Jul 2024 - Aug 2024', 'Built responsive UIs with HTML, CSS, JavaScript, and ReactJS. Improved responsiveness and collaborated in agile sprints using Git and GitHub.', 'work', 5),
   ('CodSoft - Front-End Intern (Remote)', 'Work Experience', 'Oct 2024', 'Built reusable React components, improved UI consistency, and applied clean code principles.', 'work', 6);
 
-insert into public.projects (title, description, image_url, live_url, repo_url, "order") values
-  ('Fresh Cart', 'Developed a modern e-commerce UI with product listings, routing, and responsive layouts. Tech: Next.js, TypeScript, Tailwind CSS.', '', 'https://fresh-cart-six-kappa.vercel.app', 'https://github.com/Aysha-Kassem/Fresh-Cart', 1),
-  ('Exclusive Shopping', 'Built reusable UI components and dynamic user interactions for a shopping interface. Tech: ReactJS, Tailwind CSS.', '', 'https://exclusiveshopping.surge.sh', 'https://github.com/Aysha-Kassem/-Exclusive-Shopping', 2),
-  ('Social App', 'Designed a responsive social-media-style interface with clean layout and optimized performance. Tech: ReactJS, Tailwind CSS, Vite.', '', 'https://social-app-coral-alpha.vercel.app', 'https://github.com/Aysha-Kassem/Social-App', 3),
-  ('Portfolio Website', 'Created an interactive personal portfolio showcasing projects and technical skills. Tech: ReactJS, Tailwind CSS.', '', 'https://ayshakassem.surge.sh', 'https://github.com/Aysha-Kassem/Aysha-Kassem', 4);
+insert into public.projects (title, description, image_url, live_url, repo_url, show_on_home, "order") values
+  ('Fresh Cart', 'Developed a modern e-commerce UI with product listings, routing, and responsive layouts. Tech: Next.js, TypeScript, Tailwind CSS.', '', 'https://fresh-cart-six-kappa.vercel.app', 'https://github.com/Aysha-Kassem/Fresh-Cart', true, 1),
+  ('Exclusive Shopping', 'Built reusable UI components and dynamic user interactions for a shopping interface. Tech: ReactJS, Tailwind CSS.', '', 'https://exclusiveshopping.surge.sh', 'https://github.com/Aysha-Kassem/-Exclusive-Shopping', true, 2),
+  ('Social App', 'Designed a responsive social-media-style interface with clean layout and optimized performance. Tech: ReactJS, Tailwind CSS, Vite.', '', 'https://social-app-coral-alpha.vercel.app', 'https://github.com/Aysha-Kassem/Social-App', true, 3),
+  ('Portfolio Website', 'Created an interactive personal portfolio showcasing projects and technical skills. Tech: Next.js, Tailwind CSS.', '', 'https://ayshakassem.surge.sh', 'https://github.com/Aysha-Kassem/Aysha-Kassem', true, 4);

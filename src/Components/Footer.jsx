@@ -17,8 +17,8 @@ export default function Footer() {
                 Aysha Kassem
               </h3>
               <p className="text-sm text-[var(--muted)]">
-                Full Stack Web Developer focused on clean, responsive frontend
-                experiences.
+                Full Stack Web Developer delivering complete web solutions from
+                UI to backend APIs.
               </p>
             </div>
             <div className="space-y-3 text-sm text-[var(--muted)]">

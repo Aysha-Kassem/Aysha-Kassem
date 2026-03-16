@@ -37,6 +37,7 @@ create table if not exists public.projects (
   image_url text,
   live_url text,
   repo_url text,
+  show_on_home boolean default false,
   "order" integer default 1,
   created_at timestamptz default now()
 );
@@ -48,6 +49,7 @@ create table if not exists public.posts (
   summary text,
   content text,
   cover_image_url text,
+  image_urls text[],
   category text,
   published_at date,
   created_at timestamptz default now()

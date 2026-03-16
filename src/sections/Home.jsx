@@ -14,7 +14,7 @@ export default async function Home() {
       <div className="h-px w-full bg-[var(--border)]" />
       <About content={content} />
       <div className="h-px w-full bg-[var(--border)]" />
-      <Projectes />
+      <Projectes limit={4} showViewAll showOnHomeOnly />
       <div className="h-px w-full bg-[var(--border)]" />
       <PostsPreview />
       <div className="h-px w-full bg-[var(--border)]" />

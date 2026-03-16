@@ -20,7 +20,7 @@ export default function PostsPreview() {
           View all
         </Link>
       </div>
-      <PostsList limit={4} />
+      <PostsList limit={2} />
     </section>
   );
 }

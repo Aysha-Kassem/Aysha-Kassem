@@ -1,13 +1,13 @@
 export default function AboutMe({ content = {} }) {
   const title = content.about_title || "About Me.";
   const roleLine =
-    content.about_role || "I'm Aysha Kassem and Web Designer & Developer";
+    content.about_role || "I'm Aysha Kassem — Full Stack Web Developer";
   const paragraphOne =
     content.about_paragraph_1 ||
-    "Hello! I'm Aysha Kassem, a Computer Engineering student and a passionate Full Stack Web Developer. I love crafting interfaces that feel effortless and are built with clean, maintainable code.";
+    "Hello! I'm Aysha Kassem, a Computer Engineering student and a passionate Full Stack Web Developer. I build complete web products from UI to backend, with clean, maintainable code.";
   const paragraphTwo =
     content.about_paragraph_2 ||
-    "I work mainly with HTML5, CSS3, Bootstrap, Tailwind, JavaScript, and React. I collaborate closely with design and backend teams to ship fast, responsive, and elegant products.";
+    "On the front end I work with HTML5, CSS3, Tailwind, JavaScript, React, and Next.js. On the back end I build APIs and services using Node.js, FastAPI (Python), PHP, MySQL, and Laravel basics, with a focus on reliable data flow and scalable architecture.";
   return (
     <div className="grid gap-5 rounded-3xl border border-[var(--border)] bg-[var(--surface)]/90 p-6 shadow-sm">
       <div className="space-y-2">

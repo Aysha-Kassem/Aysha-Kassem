@@ -1,15 +1,36 @@
 import { iconMap } from "../lib/icon-map";
 
-export default function Education({ items = [] }) {
+import Link from "next/link";
+
+export default function Education({
+  items = [],
+  limit,
+  showViewAll = false,
+  viewAllHref = "/education",
+} = {}) {
+  const pinned = items.find((item) => item.isPinned);
+  const others = items.filter((item) => !item.isPinned);
+  const visibleOthers = typeof limit === "number" ? others.slice(0, limit) : others;
+  const visibleItems = pinned ? [pinned, ...visibleOthers] : visibleOthers;
   return (
     <div className="grid gap-5">
       <div className="space-y-2">
         <p className="text-xs uppercase tracking-[0.35em] text-[var(--accent)]">
           Education
         </p>
-        <h3 className="text-2xl font-semibold text-[var(--text)]">
-          Education and Experience
-        </h3>
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+          <h3 className="text-2xl font-semibold text-[var(--text)]">
+            Education and Experience
+          </h3>
+          {showViewAll ? (
+            <Link
+              href={viewAllHref}
+              className="text-sm font-semibold text-[var(--accent)]"
+            >
+              View all
+            </Link>
+          ) : null}
+        </div>
         <p className="text-sm text-[var(--muted)]">
           A feed-style layout (like a Facebook post). If an item has an image,
           it will be shown.
@@ -23,7 +44,7 @@ export default function Education({ items = [] }) {
       ) : null}
 
       <div className="grid gap-4 lg:grid-cols-2 lg:items-start">
-        {items.map((item) => {
+        {visibleItems.map((item) => {
           const Icon = iconMap[item.icon_key] || null;
           return (
             <article

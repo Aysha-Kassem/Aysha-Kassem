@@ -11,10 +11,10 @@ export default function Header({ content = {} }) {
   const heroName = content.hero_name || "Aysha Kassem";
   const heroSubtitle =
     content.hero_subtitle ||
-    "Web Designer & Developer focused on clean interfaces, thoughtful experiences, and modern frontend engineering.";
-  const badgeOne = content.hero_badge_1 || "Frontend Development";
-  const badgeTwo = content.hero_badge_2 || "UI/UX Collaboration";
-  const badgeThree = content.hero_badge_3 || "React & Next.js";
+    "Full Stack Web Developer building end-to-end web apps with modern UI, reliable APIs, and scalable back-end services.";
+  const badgeOne = content.hero_badge_1 || "React & Next.js";
+  const badgeTwo = content.hero_badge_2 || "Node.js & FastAPI";
+  const badgeThree = content.hero_badge_3 || "REST APIs & Databases";
   const locationLine =
     content.contact_subheading || "Alexandria, Egypt · Open to Remote";
   return (

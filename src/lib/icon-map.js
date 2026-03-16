@@ -1,5 +1,5 @@
 import { FaHtml5, FaCss3, FaBootstrap, FaReact, FaJava, FaPython, FaWordpressSimple, FaGit, FaGithub, FaPhp } from "react-icons/fa";
-import { SiTailwindcss, SiRedux, SiReactrouter, SiMysql, SiJavascript, SiMicrosoftpowerpoint, SiMicrosoftexcel, SiLaravel, SiFigma, SiVisualstudiocode } from "react-icons/si";
+import { SiTailwindcss, SiRedux, SiReactrouter, SiMysql, SiJavascript, SiMicrosoftpowerpoint, SiMicrosoftexcel, SiLaravel, SiFigma, SiVisualstudiocode, SiNodedotjs, SiFastapi } from "react-icons/si";
 import { TbBrandCpp } from "react-icons/tb";
 import { MdScreenshotMonitor, MdSchool, MdWorkOutline, MdLocationOn, MdApi, MdDevices, MdLanguage, MdGroups } from "react-icons/md";
 
@@ -21,6 +21,8 @@ export const iconMap = {
   mysql: SiMysql,
   php: FaPhp,
   laravel: SiLaravel,
+  nodejs: SiNodedotjs,
+  fastapi: SiFastapi,
   c: TbBrandCpp,
   java: FaJava,
   python: FaPython,
