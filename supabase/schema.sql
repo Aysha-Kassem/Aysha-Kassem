@@ -25,6 +25,7 @@ create table if not exists public.education (
   date_range text,
   description text,
   image_url text,
+  sort_date date,
   icon_key text,
   "order" integer default 1,
   created_at timestamptz default now()

@@ -64,13 +64,13 @@ insert into public.services (title, description, icon_key, "order") values
   ('Database & Authentication', 'Set up secure data models, auth flows, and integrations with MySQL and Laravel basics.', 'work', 4),
   ('UI/UX Collaboration', 'Translate design systems into polished, user-friendly interfaces.', 'monitor', 5);
 
-insert into public.education (title, subtitle, date_range, description, icon_key, "order") values
-  ('Bachelor\'s Degree in Computer Engineering', 'Pharos University in Alexandria (PUA) - In collaboration with KTH, Sweden', '2020 - Present', 'GPA: 3.6', 'school', 1),
-  ('Skills Dynamix - Front-End Development Track', 'Training and Certifications', 'Sep 2023 - Jan 2024', 'Completed front-end development track.', 'school', 2),
-  ('Skills Dynamix - Back-End Development Track', 'Training and Certifications', 'Dec 2024 - Jul 2025', 'Completed back-end development fundamentals track.', 'school', 3),
-  ('Route Academy - Front-End Web Development', 'Training and Certifications', 'Feb 2025 - Present', 'Ongoing front-end web development training.', 'school', 4),
-  ('Web Master - Front-End Developer Intern (Remote)', 'Work Experience', 'Jul 2024 - Aug 2024', 'Built responsive UIs with HTML, CSS, JavaScript, and ReactJS. Improved responsiveness and collaborated in agile sprints using Git and GitHub.', 'work', 5),
-  ('CodSoft - Front-End Intern (Remote)', 'Work Experience', 'Oct 2024', 'Built reusable React components, improved UI consistency, and applied clean code principles.', 'work', 6);
+insert into public.education (title, subtitle, date_range, description, icon_key, sort_date, "order") values
+  ('Bachelor\'s Degree in Computer Engineering', 'Pharos University in Alexandria (PUA) - In collaboration with KTH, Sweden', '2020 - Present', 'GPA: 3.6', 'school', '2026-06-30', 1),
+  ('Skills Dynamix - Front-End Development Track', 'Training and Certifications', 'Sep 2023 - Jan 2024', 'Completed front-end development track.', 'school', '2024-01-31', 2),
+  ('Skills Dynamix - Back-End Development Track', 'Training and Certifications', 'Dec 2024 - Jul 2025', 'Completed back-end development fundamentals track.', 'school', '2025-07-31', 3),
+  ('Route Academy - Front-End Web Development', 'Training and Certifications', 'Feb 2025 - Present', 'Ongoing front-end web development training.', 'school', '2026-03-31', 4),
+  ('Web Master - Front-End Developer Intern (Remote)', 'Work Experience', 'Jul 2024 - Aug 2024', 'Built responsive UIs with HTML, CSS, JavaScript, and ReactJS. Improved responsiveness and collaborated in agile sprints using Git and GitHub.', 'work', '2024-08-31', 5),
+  ('CodSoft - Front-End Intern (Remote)', 'Work Experience', 'Oct 2024', 'Built reusable React components, improved UI consistency, and applied clean code principles.', 'work', '2024-10-31', 6);
 
 insert into public.projects (title, description, image_url, live_url, repo_url, show_on_home, "order") values
   ('Fresh Cart', 'Developed a modern e-commerce UI with product listings, routing, and responsive layouts. Tech: Next.js, TypeScript, Tailwind CSS.', '', 'https://fresh-cart-six-kappa.vercel.app', 'https://github.com/Aysha-Kassem/Fresh-Cart', true, 1),

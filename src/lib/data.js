@@ -32,6 +32,7 @@ export async function getEducation() {
   const response = await supabase
     .from("education")
     .select("*")
+    .order("sort_date", { ascending: false, nullsLast: true })
     .order("created_at", { ascending: false });
   const items = safeData(response);
   const pinnedIndex = items.findIndex((item) =>
