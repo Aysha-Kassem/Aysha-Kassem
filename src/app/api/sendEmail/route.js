@@ -1,5 +1,4 @@
 import nodemailer from "nodemailer";
-import twilio from "twilio";
 import { NextResponse } from "next/server";
 
 export const runtime = "nodejs";
@@ -12,27 +11,11 @@ const transporter = nodemailer.createTransport({
   },
 });
 
-const smsClient =
-  process.env.TWILIO_ACCOUNT_SID && process.env.TWILIO_AUTH_TOKEN
-    ? twilio(process.env.TWILIO_ACCOUNT_SID, process.env.TWILIO_AUTH_TOKEN)
-    : null;
-
 export async function POST(request) {
   try {
     if (!process.env.GMAIL_USER || !process.env.GMAIL_PASS) {
       return NextResponse.json(
         { error: "Email service is not configured." },
-        { status: 500 }
-      );
-    }
-
-    if (
-      !smsClient ||
-      !process.env.TWILIO_FROM_NUMBER ||
-      !process.env.SMS_TO_NUMBER
-    ) {
-      return NextResponse.json(
-        { error: "SMS service is not configured." },
         { status: 500 }
       );
     }
@@ -54,27 +37,7 @@ export async function POST(request) {
       text: `Full Name: ${fullName}\nEmail: ${email}\nPhone: ${phone}\nSubject: ${subject}\nMessage: ${message}`,
     };
 
-    const smsBody = `New Contact Form Submission\nName: ${fullName}\nEmail: ${email}\nPhone: ${phone}\nSubject: ${subject}\nMessage: ${message}`;
-
-    const [emailResult, smsResult] = await Promise.allSettled([
-      transporter.sendMail(mailOptions),
-      smsClient.messages.create({
-        from: process.env.TWILIO_FROM_NUMBER,
-        to: process.env.SMS_TO_NUMBER,
-        body: smsBody,
-      }),
-    ]);
-
-    if (emailResult.status === "rejected" || smsResult.status === "rejected") {
-      console.error("Email/SMS error:", {
-        email: emailResult,
-        sms: smsResult,
-      });
-      return NextResponse.json(
-        { error: "Failed to send email or SMS." },
-        { status: 500 }
-      );
-    }
+    await transporter.sendMail(mailOptions);
 
     return NextResponse.json(
       { success: "Message sent successfully!" },
