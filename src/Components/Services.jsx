@@ -26,7 +26,7 @@ export default function Services({ services = [] }) {
           return (
             <div
               key={service.id}
-              className="group relative overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)]/90 p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
+              className="reveal-up group relative overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)]/90 p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
             >
               <div className="absolute -right-10 -top-10 h-24 w-24 rounded-full bg-[var(--accent-soft)]/40 blur-2xl" />
               <div className="relative grid gap-3">

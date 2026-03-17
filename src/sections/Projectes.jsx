@@ -17,6 +17,18 @@ export default async function Projectes({
     ? others.filter((project) => project.show_on_home)
     : others;
   const visible = typeof limit === "number" ? pool.slice(0, limit) : pool;
+  const deriveTags = (project) => {
+    if (Array.isArray(project.tags) && project.tags.length) {
+      return project.tags;
+    }
+    const text = `${project.title ?? ""} ${project.description ?? ""}`.toLowerCase();
+    const tags = [];
+    if (/(iot|esp32|sensor)/.test(text)) tags.push("IoT");
+    if (/(ai|lstm|bigru|ml)/.test(text)) tags.push("AI");
+    if (/(mobile|android|ios|app)/.test(text)) tags.push("Mobile");
+    if (/(react|next|web|frontend|ui)/.test(text)) tags.push("Web");
+    return tags.slice(0, 4);
+  };
 
   return (
     <div className="grid gap-6">
@@ -54,7 +66,7 @@ export default async function Projectes({
         </p>
       ) : null}
       {pinned ? (
-        <article className="group relative rounded-2xl border border-[var(--border)] bg-[var(--surface)]/95 p-6 shadow-sm">
+        <article className="reveal-up group relative rounded-2xl border border-[var(--border)] bg-[var(--surface)]/95 p-6 shadow-sm">
           <div className="flex items-start justify-between gap-3">
             <div className="space-y-2">
               <div className="flex flex-wrap items-center gap-2 text-xs uppercase tracking-[0.35em] text-[var(--muted)]">
@@ -75,6 +87,18 @@ export default async function Projectes({
             <p className="text-sm text-[var(--muted)] leading-relaxed mt-3">
               {pinned.description}
             </p>
+          ) : null}
+          {deriveTags(pinned).length ? (
+            <div className="mt-4 flex flex-wrap gap-2">
+              {deriveTags(pinned).map((tag) => (
+                <span
+                  key={`${pinned.id}-${tag}`}
+                  className="rounded-full border border-[var(--border)] bg-[var(--surface-muted)] px-3 py-1 text-xs font-semibold text-[var(--text)]"
+                >
+                  {tag}
+                </span>
+              ))}
+            </div>
           ) : null}
           <div className="flex flex-wrap gap-2 mt-5">
             {pinned.live_url ? (
@@ -109,7 +133,7 @@ export default async function Projectes({
         {visible.map((project) => (
           <article
             key={project.id}
-            className="group relative rounded-2xl border border-[var(--border)] bg-[var(--surface)]/90 p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
+            className="reveal-up group relative rounded-2xl border border-[var(--border)] bg-[var(--surface)]/90 p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
           >
             <div className="flex items-start justify-between gap-3">
               <div className="space-y-2">
@@ -128,6 +152,18 @@ export default async function Projectes({
               <p className="text-sm text-[var(--muted)] leading-relaxed mt-3">
                 {project.description}
               </p>
+            ) : null}
+            {deriveTags(project).length ? (
+              <div className="mt-4 flex flex-wrap gap-2">
+                {deriveTags(project).map((tag) => (
+                  <span
+                    key={`${project.id}-${tag}`}
+                    className="rounded-full border border-[var(--border)] bg-[var(--surface-muted)] px-3 py-1 text-xs font-semibold text-[var(--text)]"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
             ) : null}
             <div className="flex flex-wrap gap-2 mt-5">
               {project.live_url ? (

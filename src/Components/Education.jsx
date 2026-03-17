@@ -49,7 +49,7 @@ export default function Education({
           return (
             <article
               key={item.id}
-              className="rounded-2xl border border-[var(--border)] bg-[var(--surface)]/95 p-5 shadow-sm"
+              className="reveal-up rounded-2xl border border-[var(--border)] bg-[var(--surface)]/95 p-5 shadow-sm"
             >
               <div className="flex items-start gap-3">
                 <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[var(--accent-soft)] text-[var(--accent)]">

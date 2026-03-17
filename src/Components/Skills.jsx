@@ -32,7 +32,7 @@ export default function Skills({ skills = [] }) {
         {categories.map((category) => (
           <div
             key={category}
-            className="rounded-2xl border border-[var(--border)] bg-[var(--surface)]/90 p-5 shadow-sm"
+            className="reveal-up rounded-2xl border border-[var(--border)] bg-[var(--surface)]/90 p-5 shadow-sm"
           >
             <h4 className="text-sm font-semibold uppercase tracking-[0.2em] text-[var(--muted)]">
               {category}

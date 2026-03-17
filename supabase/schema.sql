@@ -65,12 +65,23 @@ create table if not exists public.content_blocks (
   created_at timestamptz default now()
 );
 
+create table if not exists public.testimonials (
+  id uuid primary key default gen_random_uuid(),
+  name text not null,
+  role text,
+  company text,
+  quote text not null,
+  "order" integer default 1,
+  created_at timestamptz default now()
+);
+
 alter table public.skills enable row level security;
 alter table public.services enable row level security;
 alter table public.education enable row level security;
 alter table public.projects enable row level security;
 alter table public.posts enable row level security;
 alter table public.content_blocks enable row level security;
+alter table public.testimonials enable row level security;
 
 create policy "Public read skills" on public.skills
   for select using (true);
@@ -83,6 +94,9 @@ create policy "Public read projects" on public.projects
 create policy "Public read posts" on public.posts
   for select using (true);
 create policy "Public read content blocks" on public.content_blocks
+  for select using (true);
+
+create policy "Public read testimonials" on public.testimonials
   for select using (true);
 
 create policy "Admin write skills" on public.skills
@@ -111,6 +125,11 @@ create policy "Admin write posts" on public.posts
   with check (auth.role() = 'authenticated' and (auth.jwt() ->> 'email') = '{{ADMIN_EMAIL}}');
 
 create policy "Admin write content blocks" on public.content_blocks
+  for all
+  using (auth.role() = 'authenticated' and (auth.jwt() ->> 'email') = '{{ADMIN_EMAIL}}')
+  with check (auth.role() = 'authenticated' and (auth.jwt() ->> 'email') = '{{ADMIN_EMAIL}}');
+
+create policy "Admin write testimonials" on public.testimonials
   for all
   using (auth.role() = 'authenticated' and (auth.jwt() ->> 'email') = '{{ADMIN_EMAIL}}')
   with check (auth.role() = 'authenticated' and (auth.jwt() ->> 'email') = '{{ADMIN_EMAIL}}');

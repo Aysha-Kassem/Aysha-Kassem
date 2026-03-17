@@ -9,7 +9,7 @@ export default function AboutMe({ content = {} }) {
     content.about_paragraph_2 ||
     "On the front end I work with HTML5, CSS3, Tailwind, JavaScript, React, and Next.js. On the back end I build APIs and services using Node.js, FastAPI (Python), PHP, MySQL, and Laravel basics, with a focus on reliable data flow and scalable architecture.";
   return (
-    <div className="grid gap-5 rounded-3xl border border-[var(--border)] bg-[var(--surface)]/90 p-6 shadow-sm">
+    <div className="reveal-up grid gap-5 rounded-3xl border border-[var(--border)] bg-[var(--surface)]/90 p-6 shadow-sm">
       <div className="space-y-2">
         <p className="text-xs uppercase tracking-[0.35em] text-[var(--accent)]">
           About

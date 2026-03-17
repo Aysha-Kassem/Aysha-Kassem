@@ -17,7 +17,7 @@ export default async function PostsList({ limit }) {
           post.slug ? (
             <article
               key={post.id}
-              className="rounded-2xl border border-[var(--border)] bg-[var(--surface)]/95 p-5 shadow-sm"
+              className="reveal-up rounded-2xl border border-[var(--border)] bg-[var(--surface)]/95 p-5 shadow-sm"
             >
               <div className="flex items-center gap-3">
                 <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[var(--accent-soft)] text-sm font-semibold text-[var(--accent)]">
@@ -57,12 +57,12 @@ export default async function PostsList({ limit }) {
                     ? [post.cover_image_url]
                     : [];
                 if (images.length === 0) return null;
-                const visibleImages = images.slice(0, 3);
+                const visibleImages = images.slice(0, 4);
                 const remaining = images.length - visibleImages.length;
                 return (
                   <div className="mt-4 flex gap-2 overflow-x-auto pb-1">
                     {visibleImages.map((url, index) => {
-                      const isOverlay = index === 2 && remaining > 0;
+                      const isOverlay = index === 3 && remaining > 0;
                       if (isOverlay) {
                         return (
                           <Link
