@@ -56,25 +56,47 @@ export default async function PostsList({ limit }) {
                     : post.cover_image_url
                     ? [post.cover_image_url]
                     : [];
-                const visibleImages = images.slice(0, 10);
-                if (visibleImages.length === 0) return null;
+                if (images.length === 0) return null;
+                const visibleImages = images.slice(0, 3);
+                const remaining = images.length - visibleImages.length;
                 return (
-                  <div className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-                    {visibleImages.map((url, index) => (
-                      <a
-                        key={`${post.id}-img-${index}`}
-                        href={url}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="overflow-hidden rounded-xl border border-[var(--border)]"
-                      >
-                        <img
-                          src={url}
-                          alt={`${post.title} image ${index + 1}`}
-                          className="h-44 w-full object-cover"
-                        />
-                      </a>
-                    ))}
+                  <div className="mt-4 flex gap-2 overflow-x-auto pb-1">
+                    {visibleImages.map((url, index) => {
+                      const isOverlay = index === 2 && remaining > 0;
+                      if (isOverlay) {
+                        return (
+                          <Link
+                            key={`${post.id}-img-${index}`}
+                            href={`/posts/${post.slug}`}
+                            className="relative shrink-0 overflow-hidden rounded-xl border border-[var(--border)]"
+                          >
+                            <img
+                              src={url}
+                              alt={`${post.title} image ${index + 1}`}
+                              className="h-36 w-56 object-cover"
+                            />
+                            <div className="absolute inset-0 flex items-center justify-center bg-black/55 text-sm font-semibold text-white">
+                              +{remaining} image{remaining === 1 ? "" : "s"}
+                            </div>
+                          </Link>
+                        );
+                      }
+                      return (
+                        <a
+                          key={`${post.id}-img-${index}`}
+                          href={url}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="shrink-0 overflow-hidden rounded-xl border border-[var(--border)]"
+                        >
+                          <img
+                            src={url}
+                            alt={`${post.title} image ${index + 1}`}
+                            className="h-36 w-56 object-cover"
+                          />
+                        </a>
+                      );
+                    })}
                   </div>
                 );
               })()}
