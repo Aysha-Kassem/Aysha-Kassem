@@ -32,9 +32,15 @@ export async function getEducation() {
   const response = await supabase
     .from("education")
     .select("*")
-    .order("sort_date", { ascending: false, nullsLast: true })
-    .order("created_at", { ascending: false });
-  const items = safeData(response);
+    .order("sort_date", { ascending: false });
+  let items = safeData(response);
+  if (response?.error || items.length === 0) {
+    const fallback = await supabase
+      .from("education")
+      .select("*")
+      .order("created_at", { ascending: false });
+    items = safeData(fallback);
+  }
   const pinnedIndex = items.findIndex((item) =>
     (item.title || "").toLowerCase().includes("bachelor")
   );
