@@ -15,7 +15,7 @@ export default async function About({ content = {} }) {
     <div className="grid gap-16">
       <div className="grid gap-10">
         <AboutMe content={content} />
-        <Education items={education} limit={3} showViewAll />
+        <Education items={education} limit={3} showViewAll variant="compact" />
       </div>
       <div className="grid gap-10">
         <Skills skills={skills} />

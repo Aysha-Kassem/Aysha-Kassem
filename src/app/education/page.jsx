@@ -22,7 +22,7 @@ export default async function Page() {
           Full list of education, courses, and experience.
         </p>
       </div>
-      <Education items={education} />
+      <Education items={education} variant="compact" />
     </div>
   );
 }

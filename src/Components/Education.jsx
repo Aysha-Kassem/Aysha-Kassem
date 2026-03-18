@@ -1,17 +1,20 @@
-import { iconMap } from "../lib/icon-map";
-
 import Link from "next/link";
+import { iconMap } from "../lib/icon-map";
+import { slugify } from "../lib/slugify";
 
 export default function Education({
   items = [],
   limit,
   showViewAll = false,
   viewAllHref = "/education",
+  variant = "compact",
 } = {}) {
   const pinned = items.find((item) => item.isPinned);
   const others = items.filter((item) => !item.isPinned);
-  const visibleOthers = typeof limit === "number" ? others.slice(0, limit) : others;
+  const visibleOthers =
+    typeof limit === "number" ? others.slice(0, limit) : others;
   const visibleItems = pinned ? [pinned, ...visibleOthers] : visibleOthers;
+
   return (
     <div className="grid gap-5">
       <div className="space-y-2">
@@ -32,8 +35,8 @@ export default function Education({
           ) : null}
         </div>
         <p className="text-sm text-[var(--muted)]">
-          A feed-style layout (like a Facebook post). If an item has an image,
-          it will be shown.
+          A feed-style layout (like a Facebook post). If an item has images,
+          they will appear in a single row like Stories & Certificates.
         </p>
       </div>
 
@@ -46,6 +49,20 @@ export default function Education({
       <div className="grid gap-4 lg:grid-cols-2 lg:items-start">
         {visibleItems.map((item) => {
           const Icon = iconMap[item.icon_key] || null;
+          const images =
+            item.image_urls?.length > 0
+              ? item.image_urls
+              : item.image_url
+              ? [item.image_url]
+              : [];
+          const visibleImages = images.slice(0, 4);
+          const remaining = images.length - visibleImages.length;
+          const slug = item.slug || slugify(item.title || "");
+          const description =
+            variant === "compact"
+              ? item.description
+              : item.description || item.content;
+
           return (
             <article
               key={item.id}
@@ -75,26 +92,61 @@ export default function Education({
                 </div>
               </div>
 
-              {item.description ? (
+              {description ? (
                 <p className="mt-3 text-sm text-[var(--muted)] leading-relaxed">
-                  {item.description}
+                  {description}
                 </p>
               ) : null}
 
-              {item.image_url ? (
-                <a
-                  href={item.image_url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="mt-4 block overflow-hidden rounded-xl border border-[var(--border)]"
-                >
-                  <img
-                    src={item.image_url}
-                    alt={`${item.title} certificate`}
-                    className="h-56 w-full object-cover"
-                  />
-                </a>
+              {images.length ? (
+                <div className="mt-4 flex gap-2 overflow-x-auto pb-1">
+                  {visibleImages.map((url, index) => {
+                    const isOverlay = index === 3 && remaining > 0;
+                    if (isOverlay) {
+                      return (
+                        <Link
+                          key={`${item.id}-img-${index}`}
+                          href={`/education/${slug}`}
+                          className="relative shrink-0 overflow-hidden rounded-xl border border-[var(--border)]"
+                        >
+                          <img
+                            src={url}
+                            alt={`${item.title} certificate ${index + 1}`}
+                            className="h-36 w-56 object-cover"
+                          />
+                          <div className="absolute inset-0 flex items-center justify-center bg-black/55 text-sm font-semibold text-white">
+                            +{remaining} image{remaining === 1 ? "" : "s"}
+                          </div>
+                        </Link>
+                      );
+                    }
+                    return (
+                      <a
+                        key={`${item.id}-img-${index}`}
+                        href={url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="shrink-0 overflow-hidden rounded-xl border border-[var(--border)]"
+                      >
+                        <img
+                          src={url}
+                          alt={`${item.title} certificate ${index + 1}`}
+                          className="h-36 w-56 object-cover"
+                        />
+                      </a>
+                    );
+                  })}
+                </div>
               ) : null}
+
+              <div className="mt-4">
+                <Link
+                  href={`/education/${slug}`}
+                  className="text-sm font-semibold text-[var(--accent)]"
+                >
+                  Read more
+                </Link>
+              </div>
             </article>
           );
         })}
