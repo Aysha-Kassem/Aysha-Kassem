@@ -4,6 +4,11 @@ import { FaGithub } from "react-icons/fa";
 import { IoMdEye } from "react-icons/io";
 import Link from "next/link";
 import { getProjects } from "../lib/data";
+import {
+  getProjectSlug,
+  getProjectSummary,
+  getProjectTechStack,
+} from "../lib/project-details";
 
 export default async function Projectes({
   limit,
@@ -18,16 +23,7 @@ export default async function Projectes({
     : others;
   const visible = typeof limit === "number" ? pool.slice(0, limit) : pool;
   const deriveTags = (project) => {
-    if (Array.isArray(project.tags) && project.tags.length) {
-      return project.tags;
-    }
-    const text = `${project.title ?? ""} ${project.description ?? ""}`.toLowerCase();
-    const tags = [];
-    if (/(iot|esp32|sensor)/.test(text)) tags.push("IoT");
-    if (/(ai|lstm|bigru|ml)/.test(text)) tags.push("AI");
-    if (/(mobile|android|ios|app)/.test(text)) tags.push("Mobile");
-    if (/(react|next|web|frontend|ui)/.test(text)) tags.push("Web");
-    return tags.slice(0, 4);
+    return getProjectTechStack(project);
   };
 
   return (
@@ -75,17 +71,24 @@ export default async function Projectes({
                   Pinned
                 </span>
               </div>
-              <h4 className="text-lg font-semibold text-[var(--text)]">
+              <Link
+                href={`/projectes/${getProjectSlug(pinned)}`}
+                className="text-lg font-semibold text-[var(--text)] hover:text-[var(--accent)]"
+              >
                 {pinned.title}
-              </h4>
+              </Link>
             </div>
-            <div className="rounded-full border border-[var(--border)] bg-[var(--surface-muted)] p-2 text-[var(--accent)]">
+            <Link
+              href={`/projectes/${getProjectSlug(pinned)}`}
+              className="rounded-full border border-[var(--border)] bg-[var(--surface-muted)] p-2 text-[var(--accent)] transition hover:border-[var(--accent)]"
+              aria-label={`Open details for ${pinned.title}`}
+            >
               <GoProjectSymlink />
-            </div>
+            </Link>
           </div>
-          {pinned.description ? (
+          {getProjectSummary(pinned) ? (
             <p className="text-sm text-[var(--muted)] leading-relaxed mt-3">
-              {pinned.description}
+              {getProjectSummary(pinned)}
             </p>
           ) : null}
           {deriveTags(pinned).length ? (
@@ -126,6 +129,12 @@ export default async function Projectes({
               </a>
             ) : null}
           </div>
+          <Link
+            href={`/projectes/${getProjectSlug(pinned)}`}
+            className="mt-5 inline-flex text-sm font-semibold text-[var(--accent)]"
+          >
+            Read full case study
+          </Link>
         </article>
       ) : null}
 
@@ -140,17 +149,24 @@ export default async function Projectes({
                 <div className="text-xs uppercase tracking-[0.35em] text-[var(--muted)]">
                   Featured
                 </div>
-                <h4 className="text-lg font-semibold text-[var(--text)]">
+                <Link
+                  href={`/projectes/${getProjectSlug(project)}`}
+                  className="text-lg font-semibold text-[var(--text)] hover:text-[var(--accent)]"
+                >
                   {project.title}
-                </h4>
+                </Link>
               </div>
-              <div className="rounded-full border border-[var(--border)] bg-[var(--surface-muted)] p-2 text-[var(--accent)]">
+              <Link
+                href={`/projectes/${getProjectSlug(project)}`}
+                className="rounded-full border border-[var(--border)] bg-[var(--surface-muted)] p-2 text-[var(--accent)] transition hover:border-[var(--accent)]"
+                aria-label={`Open details for ${project.title}`}
+              >
                 <GoProjectSymlink />
-              </div>
+              </Link>
             </div>
-            {project.description ? (
+            {getProjectSummary(project) ? (
               <p className="text-sm text-[var(--muted)] leading-relaxed mt-3">
-                {project.description}
+                {getProjectSummary(project)}
               </p>
             ) : null}
             {deriveTags(project).length ? (
@@ -191,6 +207,12 @@ export default async function Projectes({
                 </a>
               ) : null}
             </div>
+            <Link
+              href={`/projectes/${getProjectSlug(project)}`}
+              className="mt-5 inline-flex text-sm font-semibold text-[var(--accent)]"
+            >
+              Read full case study
+            </Link>
           </article>
         ))}
       </div>
