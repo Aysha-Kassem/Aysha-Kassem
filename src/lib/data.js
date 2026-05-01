@@ -60,8 +60,16 @@ export async function getProjects() {
   const response = await supabase
     .from("projects")
     .select("*")
+    .order("order", { ascending: true })
     .order("created_at", { ascending: false });
-  const items = safeData(response);
+  let items = safeData(response);
+  if (response?.error || items.length === 0) {
+    const fallback = await supabase
+      .from("projects")
+      .select("*")
+      .order("created_at", { ascending: false });
+    items = safeData(fallback);
+  }
   const pinnedIndex = items.findIndex((item) =>
     (item.title || "").toLowerCase().includes("fall detection system")
   );

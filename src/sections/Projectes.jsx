@@ -63,6 +63,11 @@ export default async function Projectes({
       ) : null}
       {pinned ? (
         <article className="reveal-up group relative rounded-2xl border border-[var(--border)] bg-[var(--surface)]/95 p-6 shadow-sm">
+          <Link
+            href={`/projectes/${getProjectSlug(pinned)}`}
+            className="absolute inset-0 rounded-2xl"
+            aria-label={`Open details for ${pinned.title}`}
+          />
           <div className="flex items-start justify-between gap-3">
             <div className="space-y-2">
               <div className="flex flex-wrap items-center gap-2 text-xs uppercase tracking-[0.35em] text-[var(--muted)]">
@@ -71,28 +76,21 @@ export default async function Projectes({
                   Pinned
                 </span>
               </div>
-              <Link
-                href={`/projectes/${getProjectSlug(pinned)}`}
-                className="text-lg font-semibold text-[var(--text)] hover:text-[var(--accent)]"
-              >
+              <h4 className="relative z-10 text-lg font-semibold text-[var(--text)] group-hover:text-[var(--accent)]">
                 {pinned.title}
-              </Link>
+              </h4>
             </div>
-            <Link
-              href={`/projectes/${getProjectSlug(pinned)}`}
-              className="rounded-full border border-[var(--border)] bg-[var(--surface-muted)] p-2 text-[var(--accent)] transition hover:border-[var(--accent)]"
-              aria-label={`Open details for ${pinned.title}`}
-            >
+            <div className="relative z-10 rounded-full border border-[var(--border)] bg-[var(--surface-muted)] p-2 text-[var(--accent)] transition group-hover:border-[var(--accent)]">
               <GoProjectSymlink />
-            </Link>
+            </div>
           </div>
           {getProjectSummary(pinned) ? (
-            <p className="text-sm text-[var(--muted)] leading-relaxed mt-3">
+            <p className="relative z-10 mt-3 text-sm leading-relaxed text-[var(--muted)]">
               {getProjectSummary(pinned)}
             </p>
           ) : null}
           {deriveTags(pinned).length ? (
-            <div className="mt-4 flex flex-wrap gap-2">
+            <div className="relative z-10 mt-4 flex flex-wrap gap-2">
               {deriveTags(pinned).map((tag) => (
                 <span
                   key={`${pinned.id}-${tag}`}
@@ -103,7 +101,7 @@ export default async function Projectes({
               ))}
             </div>
           ) : null}
-          <div className="flex flex-wrap gap-2 mt-5">
+          <div className="relative z-10 mt-5 flex flex-wrap gap-2">
             {pinned.live_url ? (
               <a
                 href={pinned.live_url}
@@ -129,12 +127,6 @@ export default async function Projectes({
               </a>
             ) : null}
           </div>
-          <Link
-            href={`/projectes/${getProjectSlug(pinned)}`}
-            className="mt-5 inline-flex text-sm font-semibold text-[var(--accent)]"
-          >
-            Read full case study
-          </Link>
         </article>
       ) : null}
 
@@ -144,33 +136,31 @@ export default async function Projectes({
             key={project.id}
             className="reveal-up group relative rounded-2xl border border-[var(--border)] bg-[var(--surface)]/90 p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
           >
+            <Link
+              href={`/projectes/${getProjectSlug(project)}`}
+              className="absolute inset-0 rounded-2xl"
+              aria-label={`Open details for ${project.title}`}
+            />
             <div className="flex items-start justify-between gap-3">
               <div className="space-y-2">
                 <div className="text-xs uppercase tracking-[0.35em] text-[var(--muted)]">
                   Featured
                 </div>
-                <Link
-                  href={`/projectes/${getProjectSlug(project)}`}
-                  className="text-lg font-semibold text-[var(--text)] hover:text-[var(--accent)]"
-                >
+                <h4 className="relative z-10 text-lg font-semibold text-[var(--text)] group-hover:text-[var(--accent)]">
                   {project.title}
-                </Link>
+                </h4>
               </div>
-              <Link
-                href={`/projectes/${getProjectSlug(project)}`}
-                className="rounded-full border border-[var(--border)] bg-[var(--surface-muted)] p-2 text-[var(--accent)] transition hover:border-[var(--accent)]"
-                aria-label={`Open details for ${project.title}`}
-              >
+              <div className="relative z-10 rounded-full border border-[var(--border)] bg-[var(--surface-muted)] p-2 text-[var(--accent)] transition group-hover:border-[var(--accent)]">
                 <GoProjectSymlink />
-              </Link>
+              </div>
             </div>
             {getProjectSummary(project) ? (
-              <p className="text-sm text-[var(--muted)] leading-relaxed mt-3">
+              <p className="relative z-10 mt-3 text-sm leading-relaxed text-[var(--muted)]">
                 {getProjectSummary(project)}
               </p>
             ) : null}
             {deriveTags(project).length ? (
-              <div className="mt-4 flex flex-wrap gap-2">
+              <div className="relative z-10 mt-4 flex flex-wrap gap-2">
                 {deriveTags(project).map((tag) => (
                   <span
                     key={`${project.id}-${tag}`}
@@ -181,7 +171,7 @@ export default async function Projectes({
                 ))}
               </div>
             ) : null}
-            <div className="flex flex-wrap gap-2 mt-5">
+            <div className="relative z-10 mt-5 flex flex-wrap gap-2">
               {project.live_url ? (
                 <a
                   href={project.live_url}
@@ -207,12 +197,6 @@ export default async function Projectes({
                 </a>
               ) : null}
             </div>
-            <Link
-              href={`/projectes/${getProjectSlug(project)}`}
-              className="mt-5 inline-flex text-sm font-semibold text-[var(--accent)]"
-            >
-              Read full case study
-            </Link>
           </article>
         ))}
       </div>

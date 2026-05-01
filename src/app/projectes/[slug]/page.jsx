@@ -7,6 +7,7 @@ import {
   getProjectDescription,
   getProjectDetail,
   getProjectSlug,
+  getProjectSummary,
   getProjectTechStack,
 } from "../../../lib/project-details";
 
@@ -91,14 +92,100 @@ function FactGrid({ items }) {
   );
 }
 
+function MetricsGrid({ items }) {
+  if (!Array.isArray(items) || items.length === 0) {
+    return null;
+  }
+
+  return (
+    <section className="grid gap-3">
+      <h2 className="text-lg font-semibold text-[var(--text)]">Impact</h2>
+      <div className="grid gap-3 sm:grid-cols-3">
+        {items.map((item) => (
+          <div
+            key={`${item.label}-${item.value}`}
+            className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] px-4 py-4"
+          >
+            <div className="text-xs uppercase tracking-[0.35em] text-[var(--muted)]">
+              {item.label}
+            </div>
+            <div className="mt-2 text-sm font-semibold text-[var(--text)]">
+              {item.value}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function Timeline({ items }) {
+  if (!Array.isArray(items) || items.length === 0) {
+    return null;
+  }
+
+  return (
+    <section className="grid gap-3">
+      <h2 className="text-lg font-semibold text-[var(--text)]">Timeline</h2>
+      <div className="grid gap-3">
+        {items.map((item, index) => (
+          <div
+            key={`${item.phase}-${index}`}
+            className="grid gap-2 rounded-2xl border border-[var(--border)] bg-[var(--surface)] px-4 py-4 md:grid-cols-[160px_1fr]"
+          >
+            <div className="text-xs font-semibold uppercase tracking-[0.35em] text-[var(--accent)]">
+              {item.phase}
+            </div>
+            <p className="text-sm text-[var(--muted)]">{item.detail}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function ProjectNavCard({ label, project, direction }) {
+  if (!project) {
+    return null;
+  }
+
+  return (
+    <Link
+      href={`/projectes/${getProjectSlug(project)}`}
+      className="group rounded-2xl border border-[var(--border)] bg-[var(--surface)] px-5 py-5 transition hover:-translate-y-1 hover:border-[var(--accent)] hover:shadow-sm"
+    >
+      <div className="text-xs uppercase tracking-[0.35em] text-[var(--accent)]">
+        {label}
+      </div>
+      <div className="mt-3 flex items-start justify-between gap-3">
+        <div className="grid gap-2">
+          <h3 className="text-lg font-semibold text-[var(--text)] group-hover:text-[var(--accent)]">
+            {project.title}
+          </h3>
+          <p className="text-sm text-[var(--muted)]">{getProjectSummary(project)}</p>
+        </div>
+        <div className="text-lg font-semibold text-[var(--accent)]">
+          {direction}
+        </div>
+      </div>
+    </Link>
+  );
+}
+
 export default async function Page({ params }) {
   const projects = await getProjects();
-  const project = projects.find((entry) => getProjectSlug(entry) === params.slug);
+  const projectIndex = projects.findIndex(
+    (entry) => getProjectSlug(entry) === params.slug
+  );
+  const project = projectIndex === -1 ? null : projects[projectIndex];
 
   if (!project) {
     notFound();
   }
 
+  const previousProject = projectIndex > 0 ? projects[projectIndex - 1] : null;
+  const nextProject =
+    projectIndex < projects.length - 1 ? projects[projectIndex + 1] : null;
   const detail = getProjectDetail(project);
   const description = getProjectDescription(project);
   const techStack = getProjectTechStack(project);
@@ -164,15 +251,37 @@ export default async function Page({ params }) {
       </header>
 
       <FactGrid items={detail?.quickFacts || []} />
+      <MetricsGrid items={detail?.metrics || []} />
       <DetailSection title="Overview" items={detail?.overview || fallbackOverview} />
       <DetailSection title="Problem" items={detail?.problem || []} />
       <DetailList title="Key Features" items={detail?.highlights || []} />
+      <Timeline items={detail?.timeline || []} />
       <DetailList title="User Workflow" items={detail?.workflow || []} />
       <DetailList title="Architecture" items={detail?.architecture || []} />
       <DetailList title="Technical Focus" items={detail?.technicalFocus || []} />
       <DetailList title="Challenges Solved" items={detail?.challenges || []} />
       <DetailList title="Deployment" items={detail?.deployment || []} />
       <DetailSection title="Outcome" items={detail?.outcomes || []} />
+
+      {previousProject || nextProject ? (
+        <section className="grid gap-4">
+          <h2 className="text-lg font-semibold text-[var(--text)]">
+            More Projects
+          </h2>
+          <div className="grid gap-4 md:grid-cols-2">
+            <ProjectNavCard
+              label="Previous Project"
+              project={previousProject}
+              direction="←"
+            />
+            <ProjectNavCard
+              label="Next Project"
+              project={nextProject}
+              direction="→"
+            />
+          </div>
+        </section>
+      ) : null}
     </article>
   );
 }
