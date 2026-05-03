@@ -1,4 +1,6 @@
--- Replace {{ayshakassem59@gmail.com}} with your email before running.
+-- Replace {{ADMIN_EMAIL}} with your admin email before running.
+
+create extension if not exists pgcrypto;
 
 create table if not exists public.skills (
   id uuid primary key default gen_random_uuid(),
@@ -87,52 +89,66 @@ alter table public.posts enable row level security;
 alter table public.content_blocks enable row level security;
 alter table public.testimonials enable row level security;
 
+drop policy if exists "Public read skills" on public.skills;
 create policy "Public read skills" on public.skills
   for select using (true);
+drop policy if exists "Public read services" on public.services;
 create policy "Public read services" on public.services
   for select using (true);
+drop policy if exists "Public read education" on public.education;
 create policy "Public read education" on public.education
   for select using (true);
+drop policy if exists "Public read projects" on public.projects;
 create policy "Public read projects" on public.projects
   for select using (true);
+drop policy if exists "Public read posts" on public.posts;
 create policy "Public read posts" on public.posts
   for select using (true);
+drop policy if exists "Public read content blocks" on public.content_blocks;
 create policy "Public read content blocks" on public.content_blocks
   for select using (true);
 
+drop policy if exists "Public read testimonials" on public.testimonials;
 create policy "Public read testimonials" on public.testimonials
   for select using (true);
 
+drop policy if exists "Admin write skills" on public.skills;
 create policy "Admin write skills" on public.skills
   for all
   using (auth.role() = 'authenticated' and (auth.jwt() ->> 'email') = '{{ADMIN_EMAIL}}')
   with check (auth.role() = 'authenticated' and (auth.jwt() ->> 'email') = '{{ADMIN_EMAIL}}');
 
+drop policy if exists "Admin write services" on public.services;
 create policy "Admin write services" on public.services
   for all
   using (auth.role() = 'authenticated' and (auth.jwt() ->> 'email') = '{{ADMIN_EMAIL}}')
   with check (auth.role() = 'authenticated' and (auth.jwt() ->> 'email') = '{{ADMIN_EMAIL}}');
 
+drop policy if exists "Admin write education" on public.education;
 create policy "Admin write education" on public.education
   for all
   using (auth.role() = 'authenticated' and (auth.jwt() ->> 'email') = '{{ADMIN_EMAIL}}')
   with check (auth.role() = 'authenticated' and (auth.jwt() ->> 'email') = '{{ADMIN_EMAIL}}');
 
+drop policy if exists "Admin write projects" on public.projects;
 create policy "Admin write projects" on public.projects
   for all
   using (auth.role() = 'authenticated' and (auth.jwt() ->> 'email') = '{{ADMIN_EMAIL}}')
   with check (auth.role() = 'authenticated' and (auth.jwt() ->> 'email') = '{{ADMIN_EMAIL}}');
 
+drop policy if exists "Admin write posts" on public.posts;
 create policy "Admin write posts" on public.posts
   for all
   using (auth.role() = 'authenticated' and (auth.jwt() ->> 'email') = '{{ADMIN_EMAIL}}')
   with check (auth.role() = 'authenticated' and (auth.jwt() ->> 'email') = '{{ADMIN_EMAIL}}');
 
+drop policy if exists "Admin write content blocks" on public.content_blocks;
 create policy "Admin write content blocks" on public.content_blocks
   for all
   using (auth.role() = 'authenticated' and (auth.jwt() ->> 'email') = '{{ADMIN_EMAIL}}')
   with check (auth.role() = 'authenticated' and (auth.jwt() ->> 'email') = '{{ADMIN_EMAIL}}');
 
+drop policy if exists "Admin write testimonials" on public.testimonials;
 create policy "Admin write testimonials" on public.testimonials
   for all
   using (auth.role() = 'authenticated' and (auth.jwt() ->> 'email') = '{{ADMIN_EMAIL}}')

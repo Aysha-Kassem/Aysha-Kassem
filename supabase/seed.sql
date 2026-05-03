@@ -65,7 +65,7 @@ insert into public.services (title, description, icon_key, "order") values
   ('UI/UX Collaboration', 'Translate design systems into polished, user-friendly interfaces.', 'monitor', 5);
 
 insert into public.education (title, subtitle, date_range, description, icon_key, sort_date, "order") values
-  ('Bachelor\'s Degree in Computer Engineering', 'Pharos University in Alexandria (PUA) - In collaboration with KTH, Sweden', '2020 - Present', 'GPA: 3.6', 'school', '2026-06-30', 1),
+  ('Bachelor''s Degree in Computer Engineering', 'Pharos University in Alexandria (PUA) - In collaboration with KTH, Sweden', '2020 - Present', 'GPA: 3.6', 'school', '2026-06-30', 1),
   ('Skills Dynamix - Front-End Development Track', 'Training and Certifications', 'Sep 2023 - Jan 2024', 'Completed front-end development track.', 'school', '2024-01-31', 2),
   ('Skills Dynamix - Back-End Development Track', 'Training and Certifications', 'Dec 2024 - Jul 2025', 'Completed back-end development fundamentals track.', 'school', '2025-07-31', 3),
   ('Route Academy - Front-End Web Development', 'Training and Certifications', 'Feb 2025 - Present', 'Ongoing front-end web development training.', 'school', '2026-03-31', 4),
