@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { getPosts } from "../lib/data";
+import { formatDisplayDate } from "../lib/formatters";
+import Reveal from "../Components/Reveal";
 
 export default async function PostsList({ limit }) {
   const posts = await getPosts();
@@ -13,14 +15,18 @@ export default async function PostsList({ limit }) {
         </p>
       ) : null}
       <div className="grid gap-6">
-        {visible.map((post) =>
+        {visible.map((post, index) =>
           post.slug ? (
             <Link
               key={post.id}
               href={`/posts/${post.slug}`}
               className="group block rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-4 focus-visible:ring-offset-[var(--bg)]"
             >
-              <article className="reveal-up h-full rounded-2xl border border-[var(--border)] bg-[var(--surface)]/95 p-5 shadow-sm transition duration-300 group-hover:-translate-y-1 group-hover:border-[var(--accent)]/45 group-hover:shadow-lg">
+              <Reveal
+                as="article"
+                delay={index * 90}
+                className="hover-surface h-full rounded-2xl border border-[var(--border)] bg-[var(--surface)]/95 p-5 shadow-sm duration-300 group-hover:border-[var(--accent)]/45"
+              >
                 <div className="flex items-center gap-3">
                   <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[var(--accent-soft)] text-sm font-semibold text-[var(--accent)]">
                     AK
@@ -29,7 +35,9 @@ export default async function PostsList({ limit }) {
                     <div className="flex flex-wrap items-center gap-2 text-sm font-semibold text-[var(--text)]">
                       Aysha Kassem
                       <span className="text-xs font-normal text-[var(--muted)]">
-                        · {post.published_at || "Today"}
+                        ·{" "}
+                        {formatDisplayDate(post.published_at) ||
+                          "Recently published"}
                       </span>
                     </div>
                     <div className="text-xs uppercase tracking-[0.35em] text-[var(--muted)]">
@@ -70,7 +78,7 @@ export default async function PostsList({ limit }) {
                             <img
                               src={url}
                               alt={`${post.title} image ${index + 1}`}
-                              className="h-36 w-56 object-cover"
+                              className="h-36 w-56 object-cover transition duration-500 hover:scale-105"
                             />
                             {isOverlay ? (
                               <div className="absolute inset-0 flex items-center justify-center bg-black/55 text-sm font-semibold text-white">
@@ -84,7 +92,7 @@ export default async function PostsList({ limit }) {
                     </div>
                   );
                 })()}
-              </article>
+              </Reveal>
             </Link>
           ) : null
         )}

@@ -1,17 +1,30 @@
 "use client";
 
-import { useSelector } from "react-redux";
+import { useEffect } from "react";
+import { useDispatch, useSelector } from "react-redux";
 import { FaWhatsapp } from "react-icons/fa";
 import Nav from "../Components/Nav";
 import Footer from "../Components/Footer";
+import BackToTop from "../Components/BackToTop";
+import { setDarkMode } from "../redux/listSlice";
 
 export default function RootShell({ children }) {
+  const dispatch = useDispatch();
   const { darkMode } = useSelector((store) => store.listSlice);
+
+  useEffect(() => {
+    const savedTheme = window.localStorage.getItem("portfolio-theme");
+    const prefersDark = window.matchMedia(
+      "(prefers-color-scheme: dark)"
+    ).matches;
+
+    dispatch(setDarkMode(savedTheme ? savedTheme === "dark" : prefersDark));
+  }, [dispatch]);
 
   return (
     <div className={`${darkMode ? "dark" : ""} relative`}>
       <div
-        className="relative min-h-svh overflow-hidden bg-[var(--bg)] text-[var(--text)] transition-colors [--bg:#f7f2ea] [--surface:#fffaf4] [--surface-muted:#f1e9de] [--border:#e6dbcf] [--text:#1f2933] [--muted:#5f6c7b] [--accent:#0f766e] [--accent-strong:#0d9488] [--accent-soft:#ccfbf1] [--accent-warm:#f59e0b] dark:[--bg:#0b0f14] dark:[--surface:#111827] dark:[--surface-muted:#0f172a] dark:[--border:#1f2937] dark:[--text:#f8fafc] dark:[--muted:#94a3b8] dark:[--accent:#5eead4] dark:[--accent-strong:#2dd4bf] dark:[--accent-soft:#134e4a] dark:[--accent-warm:#fbbf24]"
+        className="relative min-h-svh overflow-hidden bg-[var(--bg)] text-[var(--text)] transition-[background-color,color] duration-500 [--bg:#f7f2ea] [--surface:#fffaf4] [--surface-muted:#f1e9de] [--border:#e6dbcf] [--text:#17212b] [--muted:#465463] [--accent:#0f766e] [--accent-strong:#0d9488] [--accent-soft:#ccfbf1] [--accent-warm:#f59e0b] dark:[--bg:#0b0f14] dark:[--surface:#111827] dark:[--surface-muted:#0f172a] dark:[--border:#1f2937] dark:[--text:#f8fafc] dark:[--muted:#a8b7c8] dark:[--accent:#5eead4] dark:[--accent-strong:#2dd4bf] dark:[--accent-soft:#134e4a] dark:[--accent-warm:#fbbf24]"
       >
         <div
           aria-hidden
@@ -29,12 +42,17 @@ export default function RootShell({ children }) {
           aria-hidden
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(800px_circle_at_85%_20%,rgba(13,148,136,0.08),transparent_55%)]"
         />
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 opacity-40 [background-image:linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] [background-size:34px_34px]"
+        />
         <Nav />
-        <main className="relative mt-8 px-6 pb-20 md:px-10 lg:px-16">
+        <main className="relative mt-6 px-5 pb-20 md:mt-8 md:px-10 lg:px-16">
           <div className="mx-auto w-full max-w-6xl">{children}</div>
         </main>
         <Footer />
       </div>
+      <BackToTop />
       <div className="fixed right-5 bottom-5 rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] p-3 text-xl shadow-lg">
         <a
           href="https://wa.me/201096384780"

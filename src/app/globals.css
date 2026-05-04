@@ -15,14 +15,18 @@ body {
   color: #1f2933;
 }
 
+p {
+  text-wrap: pretty;
+}
+
 @keyframes fadeUp {
   from {
     opacity: 0;
-    transform: translateY(18px);
+    transform: translate3d(0, 22px, 0) scale(0.985);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translate3d(0, 0, 0) scale(1);
   }
 }
 
@@ -36,17 +40,198 @@ body {
 }
 
 .reveal-up {
-  animation: fadeUp 0.6s ease-out both;
+  animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .reveal-in {
-  animation: fadeIn 0.6s ease-out both;
+  animation: fadeIn 0.7s ease-out both;
+}
+
+@keyframes floatSoft {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes pulseGlow {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.06);
+  }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0) scale(0.985);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.hover-surface {
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease,
+    border-color 0.35s ease,
+    background-color 0.35s ease;
+}
+
+.hover-surface:hover {
+  transform: translate3d(0, -6px, 0);
+  box-shadow: 0 30px 60px -34px rgba(15, 23, 42, 0.35);
+}
+
+.hover-glow {
+  position: relative;
+  overflow: hidden;
+}
+
+.hover-glow::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  opacity: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(13, 148, 136, 0.32),
+    transparent 45%,
+    rgba(245, 158, 11, 0.18)
+  );
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+.hover-glow:hover::before {
+  opacity: 1;
+}
+
+.icon-shift {
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.group:hover .icon-shift {
+  transform: translateX(4px);
+}
+
+.section-surface-a {
+  background:
+    radial-gradient(circle at top right, rgba(13, 148, 136, 0.08), transparent 32%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.12));
+}
+
+.section-surface-b {
+  background:
+    radial-gradient(circle at left top, rgba(245, 158, 11, 0.08), transparent 30%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.14));
+}
+
+.section-surface-c {
+  background:
+    radial-gradient(circle at bottom left, rgba(56, 189, 248, 0.08), transparent 28%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.52), rgba(255, 255, 255, 0.15));
+}
+
+.section-surface-d {
+  background:
+    radial-gradient(circle at bottom right, rgba(16, 185, 129, 0.08), transparent 34%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.48), rgba(255, 255, 255, 0.12));
+}
+
+.floating-soft {
+  animation: floatSoft 6.5s ease-in-out infinite;
+}
+
+.glow-pulse {
+  animation: pulseGlow 5s ease-in-out infinite;
+}
+
+.link-underline {
+  position: relative;
+}
+
+.link-underline::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -0.35rem;
+  height: 2px;
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: left;
+  background: currentColor;
+  transition: transform 0.3s ease;
+}
+
+.link-underline:hover::after,
+.link-underline:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--surface-muted) 88%, white 12%);
+}
+
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.35),
+    transparent
+  );
+  animation: skeletonShift 1.6s ease-in-out infinite;
+}
+
+@keyframes skeletonShift {
+  100% {
+    transform: translateX(100%);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
   .reveal-up,
-  .reveal-in {
+  .reveal-in,
+  .floating-soft,
+  .glow-pulse,
+  .skeleton::after {
     animation: none;
+  }
+
+  .hover-surface,
+  .link-underline::after {
+    transition: none;
+  }
+
+  .hover-surface:hover {
+    transform: none;
+    box-shadow: none;
   }
 }
 

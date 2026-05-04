@@ -1,6 +1,9 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { HiArrowLongRight } from "react-icons/hi2";
 import { getPostBySlug } from "../../../lib/data";
+import { formatDisplayDate } from "../../../lib/formatters";
+import Reveal from "../../../Components/Reveal";
 
 export const revalidate = 60;
 
@@ -25,7 +28,7 @@ export default async function Page({ params }) {
 
   return (
     <article className="grid gap-8">
-      <header className="space-y-3">
+      <Reveal className="section-surface-a space-y-4 rounded-[36px] border border-[var(--border)] bg-[var(--surface)]/92 p-6 shadow-sm">
         <Link
           href="/posts"
           className="text-xs uppercase tracking-[0.35em] text-[var(--accent)]"
@@ -41,20 +44,47 @@ export default async function Page({ params }) {
               Aysha Kassem
             </div>
             <div className="text-xs uppercase tracking-[0.35em] text-[var(--muted)]">
-              {post.category || "Story"} · {post.published_at}
+              {post.category || "Story"} ·{" "}
+              {formatDisplayDate(post.published_at, {
+                month: "short",
+                day: "numeric",
+                year: "numeric",
+              })}
             </div>
           </div>
         </div>
         <h1 className="text-3xl font-semibold text-[var(--text)]">
           {post.title}
         </h1>
-      </header>
+        <div className="grid gap-4 lg:grid-cols-[1fr_0.9fr]">
+          <div className="rounded-[28px] border border-[var(--border)] bg-[var(--surface)]/92 p-5 text-sm leading-relaxed text-[var(--muted)]">
+            A journal-style entry that captures a milestone, certificate, or
+            learning moment in a cleaner editorial layout.
+          </div>
+          <div className="rounded-[28px] border border-[var(--border)] bg-[var(--surface-muted)]/90 p-5">
+            <div className="grid gap-3">
+              <div className="text-xs uppercase tracking-[0.3em] text-[var(--accent)]">
+                Reading Flow
+              </div>
+              <div className="h-2 w-24 rounded-full bg-[var(--text)]/10" />
+              <div className="h-2 w-full rounded-full bg-[var(--text)]/10" />
+              <div className="h-2 w-3/4 rounded-full bg-[var(--text)]/10" />
+              <div className="flex items-center gap-2 text-sm font-semibold text-[var(--text)]">
+                Continue through the story
+                <HiArrowLongRight className="icon-shift" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </Reveal>
 
       {post.summary ? (
-        <p className="text-lg text-[var(--muted)]">{post.summary}</p>
+        <Reveal className="rounded-[28px] border border-[var(--border)] bg-[var(--surface)]/88 p-5 text-lg text-[var(--muted)] shadow-sm">
+          {post.summary}
+        </Reveal>
       ) : null}
 
-      <div className="grid gap-4 text-[var(--muted)]">
+      <Reveal className="grid gap-4 rounded-[30px] border border-[var(--border)] bg-[var(--surface)]/90 p-6 text-[var(--muted)] shadow-sm">
         {paragraphs.length ? (
           paragraphs.map((paragraph, index) => (
             <p key={index}>{paragraph}</p>
@@ -62,17 +92,17 @@ export default async function Page({ params }) {
         ) : (
           <p>{post.content}</p>
         )}
-      </div>
+      </Reveal>
 
       {visibleImages.length ? (
-        <div className="grid gap-4 lg:grid-cols-2">
+        <Reveal className="grid gap-4 lg:grid-cols-2">
           {visibleImages.map((url, index) => (
             <a
               key={`${post.id}-detail-${index}`}
               href={url}
               target="_blank"
               rel="noreferrer"
-              className="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface-muted)]"
+              className="hover-surface overflow-hidden rounded-[26px] border border-[var(--border)] bg-[var(--surface-muted)]"
             >
               <img
                 src={url}
@@ -81,7 +111,7 @@ export default async function Page({ params }) {
               />
             </a>
           ))}
-        </div>
+        </Reveal>
       ) : null}
     </article>
   );

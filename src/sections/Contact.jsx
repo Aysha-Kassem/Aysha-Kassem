@@ -5,6 +5,7 @@ import { MdOutlineEmail } from "react-icons/md";
 import { FaWhatsapp } from "react-icons/fa";
 import { IoIosShareAlt } from "react-icons/io";
 import Social from "../Components/Social";
+import Reveal from "../Components/Reveal";
 
 const fields = [
   { name: "fullName", label: "Full Name", type: "text", autoComplete: "name" },
@@ -68,7 +69,7 @@ export default function Contact({ content = {} }) {
 
   return (
     <div className="grid gap-8 lg:grid-cols-[1fr_1.1fr]">
-      <div className="grid gap-6">
+      <Reveal className="grid gap-6">
         <div className="space-y-3">
           <p className="text-xs uppercase tracking-[0.35em] text-[var(--accent)]">
             Contact
@@ -86,7 +87,7 @@ export default function Contact({ content = {} }) {
           <p className="text-sm text-[var(--muted)] max-w-md">{body}</p>
         </div>
         <div className="grid gap-4">
-          <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)]/90 p-4">
+          <div className="hover-surface rounded-2xl border border-[var(--border)] bg-[var(--surface)]/90 p-4">
             <h4 className="text-sm font-semibold text-[var(--text)]">
               Contact details
             </h4>
@@ -102,15 +103,17 @@ export default function Contact({ content = {} }) {
             </div>
           </div>
           <Social />
-          <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-muted)] p-4 text-sm text-[var(--muted)]">
+          <div className="hover-surface rounded-2xl border border-[var(--border)] bg-[var(--surface-muted)] p-4 text-sm text-[var(--muted)]">
             Available for freelance work, collaborations, and remote roles.
           </div>
         </div>
-      </div>
+      </Reveal>
 
-      <form
+      <Reveal
+        as="form"
         onSubmit={handleSubmit}
-        className="rounded-3xl border border-[var(--border)] bg-[var(--surface)]/90 p-6 shadow-lg"
+        delay={120}
+        className="hover-surface rounded-3xl border border-[var(--border)] bg-[var(--surface)]/90 p-6 shadow-lg"
       >
         <div className="space-y-2">
           <h1 className="text-xl font-semibold text-[var(--text)]">
@@ -177,12 +180,12 @@ export default function Contact({ content = {} }) {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="rounded-full bg-[var(--accent)] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[var(--accent-strong)] disabled:cursor-not-allowed disabled:opacity-60"
+            className="hover-surface rounded-full bg-[var(--accent)] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[var(--accent-strong)] disabled:cursor-not-allowed disabled:opacity-60"
           >
             {isSubmitting ? "Sending..." : "Send Message"}
           </button>
         </div>
-      </form>
+      </Reveal>
     </div>
   );
 }

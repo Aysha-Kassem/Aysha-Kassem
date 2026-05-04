@@ -1,3 +1,6 @@
+import Reveal from "../Components/Reveal";
+import SectionIntro from "../Components/SectionIntro";
+
 export default function Highlights({ content = {} }) {
   const highlights = [
     {
@@ -18,21 +21,30 @@ export default function Highlights({ content = {} }) {
   ];
 
   return (
-    <section className="grid gap-4 lg:grid-cols-3">
-      {highlights.map((item) => (
-        <div
-          key={item.label}
-          className="reveal-up rounded-2xl border border-[var(--border)] bg-[var(--surface)]/90 p-5 shadow-sm"
-        >
-          <div className="text-xs uppercase tracking-[0.35em] text-[var(--muted)]">
-            {item.label}
-          </div>
-          <div className="mt-2 text-lg font-semibold text-[var(--text)]">
-            {item.value}
-          </div>
-          <p className="mt-2 text-sm text-[var(--muted)]">{item.detail}</p>
-        </div>
-      ))}
+    <section className="grid gap-6">
+      <SectionIntro
+        index="01"
+        eyebrow="Quick Read"
+        title="The shortest way to understand my focus"
+        description="A few high-signal blocks that summarize what I build, how I work, and the kind of opportunities I am aiming for."
+      />
+      <div className="grid gap-4 lg:grid-cols-3">
+        {highlights.map((item, index) => (
+          <Reveal
+            key={item.label}
+            delay={index * 90}
+            className="hover-surface hover-glow rounded-2xl border border-[var(--border)] bg-[var(--surface)]/90 p-5 shadow-sm"
+          >
+            <div className="text-xs uppercase tracking-[0.35em] text-[var(--muted)]">
+              {item.label}
+            </div>
+            <div className="mt-2 text-lg font-semibold text-[var(--text)]">
+              {item.value}
+            </div>
+            <p className="mt-2 text-sm text-[var(--muted)]">{item.detail}</p>
+          </Reveal>
+        ))}
+      </div>
     </section>
   );
 }

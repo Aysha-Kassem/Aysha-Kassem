@@ -1,4 +1,5 @@
 import { iconMap } from "../lib/icon-map";
+import Reveal from "./Reveal";
 
 export default function Services({ services = [] }) {
   return (
@@ -21,12 +22,13 @@ export default function Services({ services = [] }) {
         </p>
       ) : null}
       <div className="grid gap-5 lg:grid-cols-2">
-        {services.map((service) => {
+        {services.map((service, index) => {
           const Icon = iconMap[service.icon_key] || iconMap.monitor;
           return (
-            <div
+            <Reveal
               key={service.id}
-              className="reveal-up group relative overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)]/90 p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
+              delay={index * 90}
+              className="hover-surface group relative overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)]/90 p-6 shadow-sm"
             >
               <div className="absolute -right-10 -top-10 h-24 w-24 rounded-full bg-[var(--accent-soft)]/40 blur-2xl" />
               <div className="relative grid gap-3">
@@ -40,7 +42,7 @@ export default function Services({ services = [] }) {
                   {service.description}
                 </p>
               </div>
-            </div>
+            </Reveal>
           );
         })}
       </div>

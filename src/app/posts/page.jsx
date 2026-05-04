@@ -1,4 +1,5 @@
 import PostsList from "../../sections/PostsList";
+import Reveal from "../../Components/Reveal";
 
 export const metadata = {
   title: "Posts",
@@ -9,7 +10,7 @@ export const revalidate = 60;
 export default function Page() {
   return (
     <div className="grid gap-8">
-      <div className="space-y-2">
+      <Reveal className="space-y-2 rounded-3xl border border-[var(--border)] bg-[var(--surface)]/92 p-6 shadow-sm">
         <p className="text-xs uppercase tracking-[0.35em] text-[var(--accent)]">
           Posts
         </p>
@@ -19,7 +20,7 @@ export default function Page() {
         <p className="text-sm text-[var(--muted)]">
           Places I visited, certificates I earned, and stories from my journey.
         </p>
-      </div>
+      </Reveal>
       <PostsList />
     </div>
   );

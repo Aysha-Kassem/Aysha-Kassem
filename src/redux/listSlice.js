@@ -5,7 +5,7 @@ const name = "listSlice";
 const initialState = {
   darkMode: false,
   modal: false,
-  project: false
+  project: false,
 };
 
 const reducers = {
@@ -15,7 +15,9 @@ const reducers = {
   closeDarkMode: (state) => {
     state.darkMode = false;
   },
-
+  setDarkMode: (state, action) => {
+    state.darkMode = Boolean(action.payload);
+  },
 };
 
 export const listSlice = createSlice({
@@ -25,6 +27,6 @@ export const listSlice = createSlice({
 });
 
 // Action creators are generated for each case reducer function
-export const { openDarkMode, closeDarkMode } = listSlice.actions;
+export const { openDarkMode, closeDarkMode, setDarkMode } = listSlice.actions;
 
 export default listSlice.reducer;

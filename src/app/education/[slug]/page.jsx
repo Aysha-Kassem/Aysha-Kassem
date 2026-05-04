@@ -1,7 +1,10 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import { HiArrowLongRight } from "react-icons/hi2";
+import { formatDateRange } from "../../../lib/formatters";
 import { slugify } from "../../../lib/slugify";
 import { getEducation } from "../../../lib/data";
+import Reveal from "../../../Components/Reveal";
 
 export const revalidate = 60;
 
@@ -33,7 +36,7 @@ export default async function Page({ params }) {
 
   return (
     <article className="grid gap-8">
-      <header className="space-y-3">
+      <Reveal className="section-surface-b space-y-4 rounded-[36px] border border-[var(--border)] bg-[var(--surface)]/92 p-6 shadow-sm">
         <Link
           href="/education"
           className="text-xs uppercase tracking-[0.35em] text-[var(--accent)]"
@@ -41,7 +44,7 @@ export default async function Page({ params }) {
           ← Back to education
         </Link>
         <div className="text-xs uppercase tracking-[0.35em] text-[var(--muted)]">
-          {item.date_range || "Education"}
+          {formatDateRange(item.date_range) || "Education"}
         </div>
         <h1 className="text-3xl font-semibold text-[var(--text)]">
           {item.title}
@@ -49,22 +52,42 @@ export default async function Page({ params }) {
         {item.subtitle ? (
           <p className="text-sm text-[var(--muted)]">{item.subtitle}</p>
         ) : null}
-      </header>
+        <div className="grid gap-4 lg:grid-cols-[1fr_0.9fr]">
+          <div className="rounded-[28px] border border-[var(--border)] bg-[var(--surface)]/92 p-5 text-sm leading-relaxed text-[var(--muted)]">
+            A structured detail view for education, training, and work
+            milestones with a calmer editorial presentation.
+          </div>
+          <div className="rounded-[28px] border border-[var(--border)] bg-[var(--surface-muted)]/90 p-5">
+            <div className="grid gap-3">
+              <div className="text-xs uppercase tracking-[0.3em] text-[var(--accent)]">
+                Milestone View
+              </div>
+              <div className="h-2 w-20 rounded-full bg-[var(--text)]/10" />
+              <div className="h-2 w-4/5 rounded-full bg-[var(--text)]/10" />
+              <div className="h-2 w-full rounded-full bg-[var(--text)]/10" />
+              <div className="flex items-center gap-2 text-sm font-semibold text-[var(--text)]">
+                Review the full entry
+                <HiArrowLongRight className="icon-shift" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </Reveal>
 
       {paragraphs.length ? (
-        <div className="grid gap-4 text-[var(--muted)]">
+        <Reveal className="grid gap-4 rounded-[30px] border border-[var(--border)] bg-[var(--surface)]/90 p-6 text-[var(--muted)] shadow-sm">
           {paragraphs.map((paragraph, index) => (
             <p key={index}>{paragraph}</p>
           ))}
-        </div>
+        </Reveal>
       ) : null}
 
       {images.length ? (
-        <div className="grid gap-4 lg:grid-cols-2">
+        <Reveal className="grid gap-4 lg:grid-cols-2">
           {images.map((url, index) => (
             <figure
               key={`${item.id}-detail-${index}`}
-              className="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface-muted)]"
+              className="hover-surface overflow-hidden rounded-[26px] border border-[var(--border)] bg-[var(--surface-muted)]"
             >
               <a href={url} target="_blank" rel="noreferrer">
                 <img
@@ -80,7 +103,7 @@ export default async function Page({ params }) {
               ) : null}
             </figure>
           ))}
-        </div>
+        </Reveal>
       ) : null}
     </article>
   );
