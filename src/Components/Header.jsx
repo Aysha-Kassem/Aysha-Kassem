@@ -11,9 +11,11 @@ import { availabilityDetails, socialLinks } from "../lib/site-content";
 export default function Header({ content = {} }) {
   const heroKicker = content.hero_kicker || "Portfolio";
   const heroName = content.hero_name || "Aysha Kassem";
+  const heroRole =
+    content.hero_role || "Frontend & Full Stack Web Developer";
   const heroSubtitle =
     content.hero_subtitle ||
-    "Full Stack Web Developer building polished interfaces, reliable APIs, and connected product experiences from frontend to backend.";
+    "Frontend and Full Stack Web Developer building polished React and Next.js interfaces, reliable APIs, and connected product experiences from frontend to backend.";
   const badgeOne = content.hero_badge_1 || "React & Next.js";
   const badgeTwo = content.hero_badge_2 || "Node.js & FastAPI";
   const badgeThree = content.hero_badge_3 || "REST APIs & Databases";
@@ -31,6 +33,9 @@ export default function Header({ content = {} }) {
           <div className="inline-flex rounded-full bg-[var(--accent-soft)] px-3 py-1 text-xs font-semibold uppercase tracking-[0.28em] text-[var(--accent)]">
             Available for new work
           </div>
+          <p className="text-sm font-semibold uppercase tracking-[0.3em] text-[var(--accent)]">
+            {heroRole}
+          </p>
           <h1 className="text-4xl md:text-5xl font-semibold leading-tight text-[var(--text)]">
             {heroName}
           </h1>

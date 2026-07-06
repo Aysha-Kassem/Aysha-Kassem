@@ -1,10 +1,19 @@
 import Contact from "../../sections/Contact";
 import { getContentBlocks } from "../../lib/data";
 import Reveal from "../../Components/Reveal";
+import { buildMetadata } from "../../lib/seo";
 
-export const metadata = {
-  title: "Contact",
-};
+export const metadata = buildMetadata({
+  title: "Contact Aysha Kassem",
+  description:
+    "Contact Aysha Kassem for frontend development, React and Next.js projects, freelance work, internships, and remote full stack opportunities.",
+  path: "/contact",
+  keywords: [
+    "Hire Frontend Developer",
+    "Contact React Developer",
+    "Freelance Frontend Developer",
+  ],
+});
 
 export default async function Page() {
   const content = await getContentBlocks();

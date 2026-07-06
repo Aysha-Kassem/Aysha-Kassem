@@ -1,10 +1,19 @@
 import Education from "../../Components/Education";
 import { getEducation } from "../../lib/data";
 import Reveal from "../../Components/Reveal";
+import { buildMetadata } from "../../lib/seo";
 
-export const metadata = {
-  title: "Education",
-};
+export const metadata = buildMetadata({
+  title: "Education, Training, and Work Experience",
+  description:
+    "View the education history, certifications, training, and work experience of Aysha Kassem in software and web development.",
+  path: "/education",
+  keywords: [
+    "Software Engineering Education",
+    "Frontend Developer Experience",
+    "Developer Certifications",
+  ],
+});
 
 export const revalidate = 60;
 

@@ -5,8 +5,37 @@ import { formatDateRange } from "../../../lib/formatters";
 import { slugify } from "../../../lib/slugify";
 import { getEducation } from "../../../lib/data";
 import Reveal from "../../../Components/Reveal";
+import { buildMetadata } from "../../../lib/seo";
 
 export const revalidate = 60;
+
+export async function generateMetadata({ params }) {
+  const items = await getEducation();
+  const item = items.find((entry) => {
+    const slug = entry.slug || slugify(entry.title || "");
+    return slug === params.slug;
+  });
+
+  if (!item) {
+    return {
+      title: "Entry not found",
+    };
+  }
+
+  return buildMetadata({
+    title: item.title,
+    description:
+      item.description ||
+      item.subtitle ||
+      "Education, certification, or work experience entry from Aysha Kassem.",
+    path: `/education/${params.slug}`,
+    keywords: [
+      item.title,
+      item.subtitle || "Education",
+      "Software Engineering",
+    ],
+  });
+}
 
 export default async function Page({ params }) {
   const items = await getEducation();

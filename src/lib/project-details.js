@@ -12,6 +12,12 @@ const projectDetails = {
       { label: "Hardware", value: "ESP32 wearable bracelet" },
       { label: "App", value: "React Native + BLE" },
     ],
+    links: [
+      {
+        label: "Admin Control Room",
+        href: "https://fall-detection.ddns.net/admin/overview",
+      },
+    ],
     metrics: [
       { label: "Detection", value: "Fall now + fall soon outputs" },
       { label: "Care", value: "Caregiver + emergency workflows" },
@@ -457,12 +463,25 @@ const projectDetails = {
   },
 };
 
+const projectLiveUrlOverrides = {
+  "real-time-collaborative-code-editor": "http://92.5.110.45:3000",
+};
+
 export function getProjectSlug(project) {
   return slugify(project?.title || "");
 }
 
+export function getProjectLiveUrl(project) {
+  return projectLiveUrlOverrides[getProjectSlug(project)] || project?.live_url;
+}
+
 export function getProjectDetail(project) {
   return projectDetails[getProjectSlug(project)] || null;
+}
+
+export function getProjectExtraLinks(project) {
+  const detail = getProjectDetail(project);
+  return Array.isArray(detail?.links) ? detail.links : [];
 }
 
 export function getProjectSummary(project) {

@@ -7,11 +7,14 @@ import { getProjects } from "../../../lib/data";
 import {
   getProjectDescription,
   getProjectDetail,
+  getProjectExtraLinks,
+  getProjectLiveUrl,
   getProjectSlug,
   getProjectSummary,
   getProjectTechStack,
 } from "../../../lib/project-details";
 import Reveal from "../../../Components/Reveal";
+import { buildMetadata } from "../../../lib/seo";
 
 const heroThemes = [
   "from-teal-500/18 via-cyan-400/8 to-transparent",
@@ -33,8 +36,16 @@ export async function generateMetadata({ params }) {
   }
 
   return {
-    title: project.title,
-    description: getProjectDescription(project),
+    ...buildMetadata({
+      title: `${project.title} Project`,
+      description: getProjectDescription(project),
+      path: `/projectes/${params.slug}`,
+      keywords: [
+        project.title,
+        "Project Case Study",
+        ...getProjectTechStack(project),
+      ],
+    }),
   };
 }
 
@@ -198,6 +209,8 @@ export default async function Page({ params }) {
   const detail = getProjectDetail(project);
   const description = getProjectDescription(project);
   const techStack = getProjectTechStack(project);
+  const liveUrl = getProjectLiveUrl(project);
+  const extraLinks = getProjectExtraLinks(project);
   const fallbackOverview = description ? [description] : [];
   const heroTheme = heroThemes[projectIndex % heroThemes.length];
   const initials = project.title
@@ -244,9 +257,9 @@ export default async function Page({ params }) {
             </div>
 
             <div className="flex flex-wrap gap-3">
-              {project.live_url ? (
+              {liveUrl ? (
                 <a
-                  href={project.live_url}
+                  href={liveUrl}
                   target="_blank"
                   rel="noreferrer"
                   className="hover-surface inline-flex items-center gap-2 rounded-full border border-[var(--border)] px-4 py-2 text-sm font-semibold text-[var(--text)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
@@ -266,6 +279,18 @@ export default async function Page({ params }) {
                   View repository
                 </a>
               ) : null}
+              {extraLinks.map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="hover-surface inline-flex items-center gap-2 rounded-full border border-[var(--border)] px-4 py-2 text-sm font-semibold text-[var(--text)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                >
+                  <IoMdEye />
+                  {link.label}
+                </a>
+              ))}
             </div>
           </div>
 

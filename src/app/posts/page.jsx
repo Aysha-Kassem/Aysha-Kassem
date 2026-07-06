@@ -1,9 +1,18 @@
 import PostsList from "../../sections/PostsList";
 import Reveal from "../../Components/Reveal";
+import { buildMetadata } from "../../lib/seo";
 
-export const metadata = {
-  title: "Posts",
-};
+export const metadata = buildMetadata({
+  title: "Posts, Certificates, and Developer Updates",
+  description:
+    "Read developer updates, certificates, learning milestones, and journey notes from Aysha Kassem across frontend and full stack development.",
+  path: "/posts",
+  keywords: [
+    "Developer Blog",
+    "Frontend Learning Journey",
+    "Certificates and Posts",
+  ],
+});
 
 export const revalidate = 60;
 

@@ -1,42 +1,48 @@
 import "./globals.css";
 import Providers from "./providers";
 import RootShell from "./root-shell";
+import {
+  buildMetadata,
+  getSeoJsonLd,
+  siteDescription,
+  siteTitle,
+} from "../lib/seo";
+
+const seoJsonLd = getSeoJsonLd();
+const rootSeoMetadata = buildMetadata({
+  title: siteTitle,
+  description: siteDescription,
+  path: "/",
+  keywords: ["Portfolio Website", "Frontend Portfolio", "React Portfolio"],
+});
 
 export const metadata = {
   metadataBase: new URL("https://aysha-kassem.vercel.app"),
+  ...rootSeoMetadata,
   title: {
-    default: "Aysha Kassem | Portfolio",
+    default: siteTitle,
     template: "%s | Aysha Kassem",
   },
-  description:
-    "Portfolio of Aysha Kassem, a Full Stack Web Developer building modern, reliable web experiences.",
-  openGraph: {
-    title: "Aysha Kassem | Portfolio",
-    description:
-      "Full Stack Web Developer building end-to-end web apps with modern UI and reliable APIs.",
-    url: "https://aysha-kassem.vercel.app",
-    siteName: "Aysha Kassem Portfolio",
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "Aysha Kassem Portfolio",
-      },
-    ],
-    locale: "en_US",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Aysha Kassem | Portfolio",
-    description:
-      "Full Stack Web Developer building end-to-end web apps with modern UI and reliable APIs.",
-    images: ["/og-image.png"],
-  },
+  applicationName: "Aysha Kassem Portfolio",
+  authors: [{ name: "Aysha Kassem", url: "https://aysha-kassem.vercel.app" }],
+  creator: "Aysha Kassem",
+  publisher: "Aysha Kassem",
+  category: "technology",
   icons: {
     icon: "/favicon.ico",
     apple: "/icon.png",
+  },
+  manifest: "/manifest.json",
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
   },
 };
 
@@ -44,6 +50,13 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <body>
+        {seoJsonLd.map((entry, index) => (
+          <script
+            key={`seo-jsonld-${index}`}
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(entry) }}
+          />
+        ))}
         <Providers>
           <RootShell>{children}</RootShell>
         </Providers>

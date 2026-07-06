@@ -4,8 +4,33 @@ import { HiArrowLongRight } from "react-icons/hi2";
 import { getPostBySlug } from "../../../lib/data";
 import { formatDisplayDate } from "../../../lib/formatters";
 import Reveal from "../../../Components/Reveal";
+import { buildMetadata } from "../../../lib/seo";
 
 export const revalidate = 60;
+
+export async function generateMetadata({ params }) {
+  const post = await getPostBySlug(params.slug);
+
+  if (!post) {
+    return {
+      title: "Post not found",
+    };
+  }
+
+  return buildMetadata({
+    title: post.title,
+    description:
+      post.summary ||
+      "Developer notes, certificates, and learning updates from Aysha Kassem.",
+    path: `/posts/${params.slug}`,
+    type: "article",
+    keywords: [
+      post.title,
+      post.category || "Developer Post",
+      "Frontend Developer Blog",
+    ],
+  });
+}
 
 export default async function Page({ params }) {
   const post = await getPostBySlug(params.slug);

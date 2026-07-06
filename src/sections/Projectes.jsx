@@ -6,6 +6,8 @@ import { HiArrowLongRight } from "react-icons/hi2";
 import Link from "next/link";
 import { getProjects } from "../lib/data";
 import {
+  getProjectExtraLinks,
+  getProjectLiveUrl,
   getProjectSlug,
   getProjectSummary,
   getProjectTechStack,
@@ -157,9 +159,9 @@ export default async function Projectes({
                 </div>
               ) : null}
               <div className="relative z-10 flex flex-wrap gap-2">
-                {pinned.live_url ? (
+                {getProjectLiveUrl(pinned) ? (
                   <a
-                    href={pinned.live_url}
+                    href={getProjectLiveUrl(pinned)}
                     target="_blank"
                     rel="noreferrer"
                     className="hover-surface inline-flex items-center gap-2 rounded-full border border-[var(--border)] px-3 py-1 text-xs font-semibold text-[var(--text)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
@@ -181,6 +183,19 @@ export default async function Projectes({
                     GitHub
                   </a>
                 ) : null}
+                {getProjectExtraLinks(pinned).map((link) => (
+                  <a
+                    key={`${pinned.id}-${link.href}`}
+                    href={link.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="hover-surface inline-flex items-center gap-2 rounded-full border border-[var(--border)] px-3 py-1 text-xs font-semibold text-[var(--text)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                    aria-label={`Open ${link.label} for ${pinned.title}`}
+                  >
+                    <IoMdEye />
+                    {link.label}
+                  </a>
+                ))}
               </div>
             </div>
             <ProjectPreview
@@ -248,9 +263,9 @@ export default async function Projectes({
                   </div>
                 ) : null}
                 <div className="relative z-10 flex flex-wrap gap-2">
-                  {project.live_url ? (
+                  {getProjectLiveUrl(project) ? (
                     <a
-                      href={project.live_url}
+                      href={getProjectLiveUrl(project)}
                       target="_blank"
                       rel="noreferrer"
                       className="hover-surface inline-flex items-center gap-2 rounded-full border border-[var(--border)] px-3 py-1 text-xs font-semibold text-[var(--text)] hover:border-[var(--accent)] hover:text-[var(--accent)]"

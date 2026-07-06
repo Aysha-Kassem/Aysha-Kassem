@@ -1,10 +1,21 @@
 import Projectes from "../../sections/Projectes";
 import CaseStudies from "../../Components/CaseStudies";
 import Reveal from "../../Components/Reveal";
+import { buildMetadata } from "../../lib/seo";
 
-export const metadata = {
-  title: "Projects",
-};
+export const metadata = buildMetadata({
+  title: "Frontend, Full Stack, and AI Projects",
+  description:
+    "Explore React, Next.js, FastAPI, mobile, AI, and full stack projects by Aysha Kassem with implementation details and case studies.",
+  path: "/projectes",
+  keywords: [
+    "Frontend Projects",
+    "React Projects",
+    "Next.js Projects",
+    "Full Stack Projects",
+    "Portfolio Case Studies",
+  ],
+});
 
 export const revalidate = 60;
 
