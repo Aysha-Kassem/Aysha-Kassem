@@ -17,6 +17,9 @@ export const defaultKeywords = [
   "Tailwind CSS",
   "FastAPI",
   "Node.js",
+  "MongoDB",
+  "Express.js",
+  "Bilingual Web Development",
 ];
 
 export function absoluteUrl(path = "/") {

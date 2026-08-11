@@ -461,6 +461,227 @@ const projectDetails = {
     ],
     stack: ["Next.js", "Tailwind CSS"],
   },
+  "creative-industry": {
+    summary: "Bilingual corporate site for a real Omani manufacturing client.",
+    category: "Client Website · Corporate / Industrial",
+    intro:
+      "A production bilingual website built for Creative Industry, an Omani company producing industrial solutions and plastic packaging, pairing polished motion design with clear Arabic and English content for real customers.",
+    quickFacts: [
+      { label: "Role", value: "Frontend developer (client project)" },
+      { label: "Client", value: "Creative Industry, Oman" },
+      { label: "Languages", value: "Arabic (RTL) + English (LTR)" },
+      { label: "Framework", value: "Next.js 14" },
+    ],
+    links: [
+      {
+        label: "Live Client Site",
+        href: "https://creative-industry-55mg.vercel.app",
+      },
+    ],
+    metrics: [
+      { label: "Bilingual", value: "Full RTL Arabic + LTR English" },
+      { label: "Motion", value: "Framer Motion, GSAP, Three.js" },
+      { label: "Delivery", value: "Shipped to a live paying client" },
+    ],
+    timeline: [
+      { phase: "Discovery", detail: "Mapped the client's services, product lines, and bilingual content needs for an industrial manufacturing audience." },
+      { phase: "Content System", detail: "Structured pages for company background, products, and contact flows that work cleanly in both languages." },
+      { phase: "Motion & 3D Layer", detail: "Layered in Framer Motion, GSAP, and Three.js for a modern, credible industrial-brand feel." },
+      { phase: "Launch", detail: "Deployed the finished site to production on Vercel for the client to use publicly." },
+    ],
+    overview: [
+      "Creative Industry was a real client engagement rather than a self-directed portfolio piece: an Omani company producing industrial solutions and plastic packaging needed a public website that felt credible to B2B customers in both Arabic and English.",
+      "The project shows a different side of my frontend work than course-style builds — working from a client's actual business needs, translating that into a bilingual content structure, and shipping a production site that had to look and perform like a real company's front door.",
+    ],
+    problem: [
+      "The client needed a single site that reads naturally for both Arabic (RTL) and English (LTR) visitors, without feeling like a translated afterthought in either direction.",
+      "As an industrial and manufacturing company, the site also needed to feel established and trustworthy rather than templated, while still shipping on a realistic timeline.",
+    ],
+    highlights: [
+      "Full bilingual support with proper RTL Arabic and LTR English layouts",
+      "Dark and light theme options",
+      "Fully responsive, mobile-first design",
+      "Framer Motion, GSAP, and Three.js used for smooth animation and 3D visual accents",
+      "Functional contact form wired up with Nodemailer",
+      "SEO-conscious structure for a real public business site",
+    ],
+    workflow: [
+      "Visitors land on a bilingual homepage that introduces the company, its industrial focus, and its product lines.",
+      "They can move through service and product sections, read about the company's background and mission, and reach the team through a working contact form.",
+      "Language and theme switches persist across the browsing session so the experience stays consistent as visitors explore.",
+    ],
+    architecture: [
+      "Next.js 14 and React 18 provide the page structure, routing, and rendering strategy for a fast, SEO-friendly marketing site.",
+      "Framer Motion and GSAP handle interaction and scroll-driven animation, while Three.js adds selective 3D visual detail without overloading the page.",
+      "Nodemailer powers the contact form so enquiries reach the client directly by email.",
+    ],
+    technicalFocus: [
+      "Built a bilingual layout system that correctly mirrors direction, spacing, and typography between Arabic and English rather than just swapping text.",
+      "Balanced animation-heavy sections (Framer Motion, GSAP, Three.js) against load performance and mobile responsiveness.",
+      "Worked directly against a real client's content and brand requirements instead of a self-defined spec.",
+    ],
+    challenges: [
+      "Keeping layout, spacing, and visual rhythm consistent when the same components had to work correctly in both RTL and LTR modes.",
+      "Introducing motion and 3D elements that feel premium without hurting performance on mobile devices.",
+      "Translating a real client's industrial branding and product information into a clear, well-organized site structure.",
+    ],
+    deployment: [
+      "The site is deployed to production on Vercel and used by the client as their live public website.",
+    ],
+    outcomes: [
+      "Creative Industry demonstrates that I can take on real client work end to end: understanding a business's needs, building a bilingual production site, and shipping something a company actually uses to represent itself publicly.",
+    ],
+    stack: ["Next.js", "React", "Framer Motion", "GSAP", "Three.js", "Nodemailer"],
+  },
+  "clothes-donation-app": {
+    summary: "Full-stack marketplace connecting clothing donors and recipients.",
+    category: "Full-Stack Web App · Social Impact",
+    intro:
+      "A bilingual full-stack platform that lets people donate used clothes and lets others browse and claim them, built around a Node.js and MongoDB backend with an admin moderation layer.",
+    quickFacts: [
+      { label: "Role", value: "Full-stack developer" },
+      { label: "Backend", value: "Node.js + Express" },
+      { label: "Database", value: "MongoDB" },
+      { label: "Uploads", value: "Multer + Cloudinary" },
+    ],
+    links: [
+      {
+        label: "Live Demo",
+        href: "https://clothes-donation-app.vercel.app/donations",
+      },
+    ],
+    metrics: [
+      { label: "Access", value: "Admin dashboard + moderation" },
+      { label: "Security", value: "Helmet, rate limiting, validation" },
+      { label: "Contact", value: "Direct WhatsApp handoff between users" },
+    ],
+    timeline: [
+      { phase: "Planning", detail: "Defined the donor/recipient flow, categories, and moderation needs for a community clothing marketplace." },
+      { phase: "Backend & Data Model", detail: "Built the Express API and MongoDB schema for donations, categories, locations, and status." },
+      { phase: "Uploads & Moderation", detail: "Wired up Multer and Cloudinary for image handling, plus an admin panel to manage listings." },
+      { phase: "Bilingual UI", detail: "Implemented server-rendered EJS views with Tailwind CSS and full Arabic/English support." },
+      { phase: "Hardening & Deployment", detail: "Added Helmet, rate limiting, and input validation before deploying to a persistent Node host." },
+    ],
+    overview: [
+      "Clothes Donation App is a community-driven platform for redistributing used clothing: donors list items with photos and details, and people looking for clothes can browse, filter, and reach out directly.",
+      "Unlike the React/Next.js-heavy projects in my portfolio, this one is built on a classic server-rendered Node.js stack — Express, MongoDB, and EJS — which shows I can work comfortably outside a single framework when the project calls for it.",
+    ],
+    problem: [
+      "Clothing donation is often informal and hard to coordinate: donors don't have an easy way to show what they have, and people looking for clothes don't have a simple way to browse what's available nearby.",
+      "The platform needed to support real-world constraints — image uploads, categories, locations, moderation, and a low-friction way for two strangers to connect — while staying accessible in both Arabic and English.",
+    ],
+    highlights: [
+      "Image uploads via Multer, stored and served through Cloudinary",
+      "Direct WhatsApp integration so donors and recipients can connect instantly",
+      "Filtering by category, location, and availability status",
+      "Full Arabic/English bilingual interface with RTL support",
+      "Admin panel for reviewing, approving, and managing donation listings",
+      "Security hardening with Helmet.js, rate limiting, and input validation",
+    ],
+    workflow: [
+      "A donor creates a listing with photos, a category, and a location, which is uploaded through Multer and stored on Cloudinary.",
+      "Recipients browse and filter active donations by category, location, and availability.",
+      "When someone finds an item they want, they reach the donor directly through an integrated WhatsApp link rather than an in-app messaging system.",
+      "Admins can review, moderate, and manage donation status through a dedicated admin panel.",
+    ],
+    architecture: [
+      "Express.js handles routing, server-rendered views, and API logic on top of Node.js.",
+      "MongoDB stores donation listings, categories, and user-submitted data with a flexible document schema.",
+      "EJS templates render the bilingual UI server-side, styled with Tailwind CSS.",
+      "Multer handles multipart image uploads, which are passed to Cloudinary for hosting and delivery.",
+      "Helmet, rate limiting, and validation middleware protect the app against common web vulnerabilities.",
+    ],
+    technicalFocus: [
+      "Designed a MongoDB schema flexible enough for varied clothing categories, locations, and statuses.",
+      "Implemented a full image upload pipeline from client form to Cloudinary storage.",
+      "Built an admin moderation layer separate from the public donor/recipient experience.",
+      "Applied server-side security practices (Helmet, rate limiting, validation) suited to a persistent Node deployment rather than a serverless one.",
+    ],
+    challenges: [
+      "Coordinating image upload, storage, and display across Multer, Cloudinary, and server-rendered EJS views.",
+      "Designing a moderation flow that keeps listings trustworthy without adding heavy friction for donors.",
+      "Supporting full bilingual RTL/LTR rendering in a server-rendered template stack rather than a component framework.",
+      "Choosing infrastructure (persistent hosting over serverless) to match the app's session and upload requirements.",
+    ],
+    deployment: [
+      "The app is designed for persistent Node hosting such as Railway or Render, since it relies on sessions and file uploads rather than a stateless serverless model.",
+    ],
+    outcomes: [
+      "Clothes Donation App shows I can build and ship a complete server-rendered full-stack product — data model, uploads, moderation, security, and bilingual UI — outside of the React/Next.js stack I use most often.",
+    ],
+    stack: ["Node.js", "Express.js", "MongoDB", "EJS", "Tailwind CSS", "Cloudinary", "Multer"],
+  },
+  "npdfs-calculator": {
+    summary: "Clinical decision-support tool for diabetic foot risk scoring.",
+    category: "Healthcare / Clinical Tool",
+    intro:
+      "A focused clinical web app that stratifies diabetic foot ulcer risk using a four-parameter scoring model, giving clinicians a fast, structured way to decide on next steps.",
+    quickFacts: [
+      { label: "Role", value: "Developer" },
+      { label: "Domain", value: "Clinical decision support" },
+      { label: "Scoring", value: "4-parameter model, 0-12 points" },
+      { label: "Framework", value: "Next.js + TypeScript" },
+    ],
+    links: [
+      {
+        label: "Live Demo",
+        href: "https://npdfs-calculator.vercel.app",
+      },
+    ],
+    metrics: [
+      { label: "Risk Tiers", value: "Low, moderate, high classification" },
+      { label: "Output", value: "Outpatient to emergency guidance" },
+      { label: "Design", value: "Component-based scoring UI" },
+    ],
+    timeline: [
+      { phase: "Model Definition", detail: "Translated the NPDFS clinical scoring criteria into a structured four-parameter model." },
+      { phase: "Scoring Engine", detail: "Built the logic mapping combined scores to low/moderate/high risk tiers and recommended actions." },
+      { phase: "UI Build", detail: "Implemented parameter cards, result displays, and progress indicators with Next.js and TypeScript." },
+      { phase: "Launch", detail: "Deployed the tool to Vercel as a usable clinical reference demo." },
+    ],
+    overview: [
+      "The NPDFS Calculator evaluates diabetic foot ulcer severity across four clinical dimensions — structural/sensory issues, wound characteristics, infection status, and vascular perfusion — and turns that into a clear risk score.",
+      "The goal was to make a standardized scoring system fast and approachable to use, so a clinician can move from patient assessment to a recommended care pathway in a few clicks instead of manual scoring.",
+    ],
+    problem: [
+      "Diabetic foot risk stratification typically relies on manual scoring against printed criteria, which is slow and easy to get inconsistent under time pressure.",
+      "The tool needed to turn a structured but manual clinical scoring system into something usable at the point of care, without becoming a replacement for clinical judgment.",
+    ],
+    highlights: [
+      "Four-parameter scoring system covering structural, wound, infection, and vascular factors",
+      "Automated classification into low, moderate, or high risk tiers",
+      "Actionable output such as outpatient reassessment, urgent referral with imaging, or emergency admission",
+      "Component-based UI with individual parameter cards and clear result displays",
+      "Explicit framing as clinical decision support, not a replacement for professional judgment",
+    ],
+    workflow: [
+      "A clinician selects the relevant values across the four assessment dimensions using structured parameter cards.",
+      "The app computes a combined score out of a maximum of 11-12 points as the inputs are selected.",
+      "The result view maps the score to a risk tier and displays the corresponding recommended next step.",
+    ],
+    architecture: [
+      "Next.js and TypeScript structure the app and keep the scoring logic type-safe and predictable.",
+      "Tailwind CSS handles the layout for parameter cards, progress indicators, and result displays.",
+      "The scoring and classification logic is implemented as a small, testable rules engine separate from the UI layer.",
+    ],
+    technicalFocus: [
+      "Translated a real clinical scoring rubric into clean, typed application logic.",
+      "Built a component-based UI that makes a multi-parameter assessment feel quick rather than form-heavy.",
+      "Kept the tool clearly scoped as decision support, including explicit clinical disclaimers in the UI.",
+    ],
+    challenges: [
+      "Accurately encoding clinical scoring criteria into application logic without misrepresenting edge cases.",
+      "Presenting a four-dimensional assessment in a UI that stays fast to use in a clinical setting.",
+      "Communicating risk output clearly while keeping the tool honest about its limits as decision support.",
+    ],
+    deployment: [
+      "The tool is deployed on Vercel as a live, publicly accessible demo.",
+    ],
+    outcomes: [
+      "The NPDFS Calculator shows I can take a domain-specific, real-world scoring system from a clinical field outside typical web development and turn it into a clean, usable tool — a natural complement to the healthcare focus of my graduation project.",
+    ],
+    stack: ["Next.js", "TypeScript", "Tailwind CSS"],
+  },
 };
 
 const projectLiveUrlOverrides = {

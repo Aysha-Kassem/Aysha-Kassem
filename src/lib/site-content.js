@@ -60,6 +60,17 @@ export const caseStudyHighlights = [
     outcome:
       "The project demonstrates practical event-driven architecture, concurrency handling, and production deployment discipline.",
   },
+  {
+    slug: "creative-industry",
+    eyebrow: "Case Study",
+    title: "Shipping a bilingual production site for a real manufacturing client",
+    summary:
+      "A Next.js corporate website for Creative Industry, an Omani manufacturing company, built with full Arabic/English support and motion-rich UI.",
+    challenge:
+      "The challenge was keeping layout, spacing, and visual rhythm consistent across RTL Arabic and LTR English while layering in animation and 3D detail without hurting mobile performance.",
+    outcome:
+      "The result is a live client site that shows I can turn a real business's requirements into a polished, production-ready bilingual product.",
+  },
 ];
 
 export const favoriteStack = [
@@ -68,7 +79,9 @@ export const favoriteStack = [
   "Tailwind CSS",
   "FastAPI",
   "Node.js",
+  "Express.js",
   "MySQL",
+  "MongoDB",
   "Supabase",
   "React Native",
 ];
