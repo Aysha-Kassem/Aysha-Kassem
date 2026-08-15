@@ -71,6 +71,17 @@ export const caseStudyHighlights = [
     outcome:
       "The result is a live client site that shows I can turn a real business's requirements into a polished, production-ready bilingual product.",
   },
+  {
+    slug: "eventhub",
+    eyebrow: "Case Study",
+    title: "Leading a three-team build across frontend, backend, and AI",
+    summary:
+      "A luxury event-planning marketplace built with a Next.js frontend, a .NET Clean Architecture backend, and an AI planning assistant, developed by three coordinated sub-teams that I led.",
+    challenge:
+      "The hardest part was keeping frontend, backend, and AI work integration-ready in parallel, agreeing on API contracts before every backend endpoint existed.",
+    outcome:
+      "The project shows I can lead a team through a multi-service build, not just deliver frontend code, while making pragmatic calls that kept everyone shipping.",
+  },
 ];
 
 export const favoriteStack = [

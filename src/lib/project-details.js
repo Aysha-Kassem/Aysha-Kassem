@@ -682,6 +682,81 @@ const projectDetails = {
     ],
     stack: ["Next.js", "TypeScript", "Tailwind CSS"],
   },
+  eventhub: {
+    summary: "Led a multi-team build of a luxury event-planning marketplace.",
+    category: "Team Project · Event-Planning Marketplace (Team Lead)",
+    intro:
+      "A luxury event-planning marketplace built during a company training program by a multi-repo team: a Next.js frontend, a .NET Clean Architecture backend, and an AI planning assistant. I led the team and built the frontend while helping connect the AI and backend pieces into one working product.",
+    quickFacts: [
+      { label: "Role", value: "Team Lead + Frontend Developer" },
+      { label: "Team", value: "Frontend, backend, and AI sub-teams" },
+      { label: "Backend", value: ".NET Clean Architecture (C#)" },
+      { label: "Frontend", value: "Next.js 16 + React 19" },
+    ],
+    links: [
+      { label: "Backend Repo", href: "https://github.com/Company-Training-Team2/project-backend-api" },
+      { label: "AI Assistant Repo", href: "https://github.com/Company-Training-Team2/project-ai-assistant" },
+    ],
+    metrics: [
+      { label: "Leadership", value: "Coordinated frontend, backend, and AI sub-teams" },
+      { label: "Scope", value: "Customer, vendor, and admin experiences" },
+      { label: "Integration", value: "Typed service layer bridging UI, AI, and API" },
+    ],
+    timeline: [
+      { phase: "Planning", detail: "Split the platform into customer, vendor, and admin experiences and organized the frontend, backend, and AI sub-teams around them." },
+      { phase: "Frontend Foundation", detail: "Set up the Next.js App Router structure, design system, auth flows, and typed API service layer." },
+      { phase: "Core Flows", detail: "Built vendor discovery, the booking wizard, payments UI, and the customer profile experience." },
+      { phase: "AI + Backend Bridge", detail: "Worked with the AI and backend sub-teams to line up request/response shapes so the AI Planner and real endpoints could be wired into the same service layer as they came online." },
+      { phase: "Admin Portal", detail: "Shipped the full admin portal: dashboard, user management, vendor directory, analytics, and reports." },
+    ],
+    overview: [
+      "EventHub is a luxury event-planning marketplace built during a structured company training program, where the work was deliberately split across separate frontend, backend, and AI repositories to mirror how a real product team operates.",
+      "As team lead, I was responsible for keeping the three sub-teams moving in the same direction: agreeing on data shapes between the Next.js frontend and the .NET backend, deciding what the AI Planner assistant needed to expose, and making sure in-progress backend endpoints didn't block frontend delivery.",
+    ],
+    problem: [
+      "With three separate repos and sub-teams building in parallel, the biggest risk wasn't any single feature — it was integration drift between the frontend's expectations, the backend's actual API shape, and what the AI assistant could realistically support.",
+      "The backend and AI services were still catching up to the frontend for large parts of the build, so the team needed a way to keep building real screens without waiting on every endpoint to exist first.",
+    ],
+    highlights: [
+      "Customer-facing vendor discovery, search, and filtering across categories (venues, catering, florists, photographers)",
+      "Multi-step booking wizard: date/guest selection, package choice, checkout, and confirmation",
+      "AI Planner chat interface for guided event planning, built to sit on top of the same service layer as the rest of the app",
+      "Full admin portal: dashboard, user management, vendor directory, analytics, and reports",
+      "Typed API service layer (auth, booking, vendor, event) shared across the app, with field names mirroring backend entities so real endpoints could be swapped in without a redesign",
+      "Auth and role-based route guards for customer and admin areas",
+    ],
+    workflow: [
+      "Customers browse and filter vendors, move through the Reserve → Checkout → Success booking wizard, and manage their profile, payment methods, and bookings.",
+      "The AI Planner offers a chat-based entry point into the same booking and vendor data the rest of the app uses.",
+      "Admins operate a separate portal for platform-wide oversight: users, vendor approvals, analytics, and reports.",
+      "Behind all three experiences, a typed service layer in the frontend talks to the .NET backend, falling back to typed fixture data for endpoints the backend hadn't shipped yet so screens stayed usable while integration caught up.",
+    ],
+    architecture: [
+      "The frontend is a Next.js 16 App Router application (React 19, Tailwind CSS v4, Radix UI primitives) organized by feature: auth, vendor browsing, booking, AI planner, and admin.",
+      "The backend follows Clean Architecture in C# (.NET), split into API, Application, Domain, and Infrastructure layers, giving the team a clear boundary between HTTP concerns and business logic.",
+      "The AI assistant runs as its own service, designed to plug into the same booking and vendor data model rather than being bolted on separately.",
+      "A shared typed service layer (`auth.service`, `booking.service`, `vendor.service`, `event.service`) is the seam where frontend, backend, and AI work had to agree on contracts.",
+    ],
+    technicalFocus: [
+      "Led coordination across frontend, backend, and AI sub-teams, including agreeing on API contracts before the backend endpoints existed.",
+      "Designed the frontend's mock-data strategy so screens could ship ahead of backend readiness, using field names that mirror real backend entities to keep the eventual swap-over low-risk.",
+      "Built role-based auth guards (`useRequireAuth`, `useRequireAdminAuth`) separating customer and admin access.",
+      "Helped define how the AI Planner's chat interface would consume and produce data compatible with the booking and vendor services the rest of the app relied on.",
+    ],
+    challenges: [
+      "Keeping three parallel repos (frontend, backend, AI) integration-compatible without constant blocking, especially while the backend's public endpoints were still being built out.",
+      "Leading a team through unclear or shifting scope — several features (vendor's own dashboard, budget planner, booking history) were intentionally left open and had to be sequenced rather than rushed.",
+      "Balancing my own frontend delivery work with team-lead responsibilities like unblocking teammates and reviewing how pieces fit together.",
+    ],
+    deployment: [
+      "The frontend is deployed to Vercel; the backend and AI services were developed and run for the training program rather than kept on permanent public infrastructure.",
+    ],
+    outcomes: [
+      "EventHub is the clearest example in my portfolio of leading a team through a multi-service build — not just writing frontend code, but keeping frontend, backend, and AI work integration-ready across three separate repositories.",
+      "It also reflects real-world product conditions: incomplete backend endpoints, evolving scope, and the need to make pragmatic calls (like the mock-data strategy) so the team could keep shipping.",
+    ],
+    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Radix UI", "Axios", ".NET", "C#", "Clean Architecture"],
+  },
 };
 
 const projectLiveUrlOverrides = {
