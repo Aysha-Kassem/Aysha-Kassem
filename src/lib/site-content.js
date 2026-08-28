@@ -76,11 +76,11 @@ export const caseStudyHighlights = [
     eyebrow: "Case Study",
     title: "Leading a three-team build across frontend, backend, and AI",
     summary:
-      "A luxury event-planning marketplace built with a Next.js frontend, a .NET Clean Architecture backend, and an AI planning assistant, developed by three coordinated sub-teams that I led.",
+      "A luxury event-planning marketplace built during a SpaceTech training program, with a Next.js frontend, a .NET Clean Architecture backend, and an AI planning assistant serving customer, vendor, and admin roles — built by three sub-teams that I led.",
     challenge:
-      "The hardest part was keeping frontend, backend, and AI work integration-ready in parallel, agreeing on API contracts before every backend endpoint existed.",
+      "The hardest part was keeping frontend, backend, and AI work integration-ready in parallel, agreeing on API contracts before every backend endpoint existed, while shipping three distinct user experiences at once.",
     outcome:
-      "The project shows I can lead a team through a multi-service build, not just deliver frontend code, while making pragmatic calls that kept everyone shipping.",
+      "The project shows I can lead a team through a multi-service, multi-role build — not just deliver frontend code, but also connect the AI planner to the app and support the backend, while making pragmatic calls that kept everyone shipping.",
   },
 ];
 
