@@ -1,139 +1,85 @@
-# Aysha Kassem Portfolio
-# Aysha Kassem
-
-Full-Stack Developer (React/Next.js, FastAPI, Node.js) — AI-powered IoT healthcare platforms, real-time systems, and production client sites. Open to remote roles worldwide or on-site in Alexandria, Egypt.
-
-[Portfolio](https://aysha-kassem.vercel.app) · [LinkedIn](https://www.linkedin.com/in/aysha-kassem-111827313/)
-
-## Team Projects
-
-These were built with multi-person teams under shared GitHub organizations, so they don't show up under my own repositories:
-
-**EventHub — Event-Planning Marketplace (Team Lead)**
-Led a 3-team training build (React/Next.js frontend, .NET backend, AI assistant) at SpaceTech. Built the customer marketplace, booking flow, and admin portal, and connected the AI Planner to real booking/vendor data.
-Org: https://github.com/Company-Training-Team2
-
-**ChefNear — Arabic Home-Food Marketplace (Frontend/Integration)**
-Wired the customer and admin frontend to real backend endpoints — admin panel, wallets, categories, dish/ingredient management, profile and notification flows, and an in-progress Paymob payment integration.
-Org: https://github.com/SpaceTech-Team-2
+# AYSHA KASSEM
+**Full-Stack Developer | React & Node.js | FastAPI & Real-Time Systems**
+Alexandria, Egypt | +20 109 638 4780 | ayshakassem59@gmail.com
+[LinkedIn](https://www.linkedin.com/in/aysha-kassem-111827313/) | [GitHub](https://github.com/Aysha-Kassem) | [Portfolio](https://aysha-kassem.vercel.app)
 
 ---
 
-# Aysha Kassem Portfolio (this repository)
+## PROFESSIONAL SUMMARY
+Computer Engineering graduate with 2+ years of hands-on experience building full-stack web applications using React, Next.js, and FastAPI. Led a cross-functional team through a multi-service build spanning a React frontend, a .NET backend, and an AI planning assistant, and delivered real-world projects including an AI-powered IoT healthcare platform, a bilingual production site for a manufacturing client, and a full-stack donation marketplace built outside the React ecosystem. Open to remote opportunities worldwide or on-site roles in Alexandria, Egypt.
 
-Personal portfolio showcasing projects, case studies, education, and experience with a modern Next.js frontend and Supabase-powered content.
+## TECHNICAL SKILLS
+- **Frontend:** React.js, Next.js, TypeScript, JavaScript (ES6+), React Query, Redux Toolkit.
+- **UI & Styling:** Tailwind CSS, Shadcn/ui, Radix UI, Framer Motion, GSAP, HTML5, CSS3, Responsive Web Design.
+- **Forms & Validation:** React Hook Form, Zod.
+- **Backend & DB:** FastAPI, Node.js, Express.js, .NET (C#), REST APIs, Laravel, MySQL, MongoDB, Supabase, SQLAlchemy.
+- **DevOps & Cloud:** Git, GitHub, Oracle Cloud, PM2, Nginx, Docker, Vercel.
+- **Specialized Tech:** Socket.IO, WebRTC, React Native, MQTT, BLE, TensorFlow (AI Integration).
 
-Live site: [aysha-kassem.vercel.app](https://aysha-kassem.vercel.app)
+## PROFESSIONAL EXPERIENCE
 
-## Overview
+**Frontend Developer & Team Lead (Training Program) | SpaceTech (Alexandria, Egypt) | Jul 2026 – Present**
+*(double-check this start date against your graduation date below before sending)*
+- Led a 3-team build (React/Next.js frontend, .NET backend, AI assistant) for EventHub, an event-planning marketplace, coordinating API contracts and integration across teams.
+- Built the core customer frontend and admin portal, and connected the AI Planner chat assistant to the frontend's booking and vendor service layer.
 
-This project is my personal portfolio website. It highlights:
+**Front-End Developer Intern | Web Master (Remote) | July 2024 – Aug 2024**
+- Built responsive React interfaces that reduced UI rendering issues by 30%, improving page load consistency across devices.
+- Collaborated via Git/GitHub in a cross-functional team to deliver feature updates on schedule.
 
-- Featured projects with dedicated detail pages
-- Education and experience sections
-- Posts and story-style updates
-- Contact form with email delivery
-- Editable content stored in Supabase
+**Front-End Developer Intern | CodSoft (Remote) | Oct 2024**
+- Developed a library of reusable React components, cutting redundant code by ~20% across the project.
+- Ensured pixel-perfect responsiveness across mobile, tablet, and desktop breakpoints.
 
-## Tech Stack
+## PROJECTS
 
-- Next.js 14
-- React
-- Tailwind CSS
-- Supabase
-- Redux Toolkit
-- Nodemailer
+**Fall Detection System (AI-Powered Healthcare IoT Platform)**
+[GitHub Repository](https://github.com/Aysha-Kassem/graduating-project)
+- Developed a full-stack healthcare IoT platform with FastAPI backend and React Native mobile app for real-time patient monitoring.
+- Built secure REST APIs for authentication, emergency alerts, and live telemetry; integrated AI motion analysis using TensorFlow and LSTM models.
 
-## Features
+**Real-Time Collaborative Code Editor (Pair Programming Platform)**
+[GitHub Repository](https://github.com/Aysha-Kassem/collaborative-code-editor)
+- Built a browser-based pair-programming platform using Next.js, Node.js, and Monaco Editor supporting simultaneous multi-user sessions with <200ms sync latency via Socket.IO.
+- Integrated live voice/video via WebRTC and deployed on Oracle Cloud with PM2, Nginx, and SSL.
 
-- Responsive portfolio layout
-- Project listing with full project case-study pages
-- Dynamic content fetched from Supabase
-- Posts section for updates and certificates
-- Contact form powered by `/api/sendEmail`
-- Custom metadata for SEO and social sharing
+**EventHub (Event-Planning Marketplace — Team Lead)**
+[Team Org on GitHub](https://github.com/Company-Training-Team2)
+- Led a 3-team training program build (React/Next.js frontend, .NET backend, AI assistant) with SpaceTech, coordinating API contracts across teams while building the customer marketplace, booking flow, and admin portal.
+- Connected an AI Planner chat assistant to the frontend's booking and vendor service layer, enabling AI-guided event planning grounded in real, bookable data.
 
-## Getting Started
+**Creative Industry (Bilingual Corporate Website — Client Project)**
+[GitHub Repository](https://github.com/Aysha-Kassem/Creative-Industry)
+- Built a bilingual (Arabic RTL / English LTR) production website for a real Omani manufacturing client using Next.js, Framer Motion, GSAP, and Three.js.
+- Shipped a client-facing site with dark/light themes and a working contact form integrated via Nodemailer.
 
-Install dependencies:
+**NPDFS Calculator (Clinical Decision-Support Tool)**
+[Live Demo](https://npdfs-calculator.vercel.app) | [GitHub Repository](https://github.com/Aysha-Kassem/NPDFS-Calculator)
+- Built a diabetic foot risk-scoring web app that translates a 4-parameter clinical rubric into an automated risk tier (low/moderate/high) with recommended next steps.
+- Implemented a typed, testable scoring engine with Next.js and TypeScript, decoupled from the UI layer.
 
-```bash
-npm install
-```
+**Clothes Donation App (Full-Stack Social-Impact Marketplace)**
+[Live Demo](https://clothes-donation-app.vercel.app/donations) | [GitHub Repository](https://github.com/Aysha-Kassem/clothes-donation-app)
+- Built a bilingual Node.js/Express/MongoDB platform connecting clothing donors and recipients, with image uploads via Multer/Cloudinary and an admin moderation panel.
+- Hardened the app with Helmet.js, rate limiting, and input validation on a server-rendered (EJS) stack distinct from the rest of the React/Next.js portfolio.
 
-Run the development server:
+**ChefNear (Arabic Home-Food Marketplace — Team Project)**
+[Team Org on GitHub](https://github.com/SpaceTech-Team-2)
+- Wired a React/TypeScript customer and admin frontend to real backend endpoints, replacing mock data across the app: admin panel, wallets, categories, and dish/ingredient management.
+- Built profile, notifications, and refresh-token auto-renewal flows, and started integrating real payments (Paymob) in place of a placeholder picker.
 
-```bash
-npm run dev
-```
+## EDUCATION & CERTIFICATIONS
+- **B.Sc. in Computer Engineering** | Pharos University (PUA) in collaboration with KTH, Sweden (GPA: 3.7/4.0) – July 2026.
+- **Advanced Tech Pathways:** Front-End (Route Academy) | Full-Stack & Backend Tracks (Skills Dynamix).
+- [Certificates Portfolio](https://drive.google.com/drive/folders/1-5T0LQrXv03vXbiBEDdgDEcKTfg_aq1p)
 
-Create a production build:
+## LANGUAGES
+- Arabic (Native)
+- English (**fill in your current level** — e.g., B2/Upper-Intermediate; your 2024 notes had it at B1, update if that's changed)
 
-```bash
-npm run build
-```
-
-Start the production server:
-
-```bash
-npm run start
-```
-
-## Environment Variables
-
-Create a `.env.local` file in the project root:
-
-```env
-NEXT_PUBLIC_SUPABASE_URL=your_supabase_project_url
-NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
-GMAIL_USER=your_email@gmail.com
-GMAIL_PASS=your_gmail_app_password
-CONTACT_TO_EMAIL=your_email@gmail.com
-```
-
-## Supabase Setup
-
-1. Create a Supabase project.
-2. Open the SQL Editor.
-3. Run `supabase/schema.sql` after replacing `{{ADMIN_EMAIL}}`.
-4. Enable the Data API if needed.
-5. Optionally run `supabase/seed.sql` to insert starter content.
-
-## Content Management
-
-Most site content is managed through Supabase tables:
-
-- `skills`
-- `services`
-- `education`
-- `projects`
-- `posts`
-- `content_blocks`
-
-This makes it easy to update portfolio content without restructuring the frontend.
-
-## Contact Form
-
-The contact form sends email through the route:
-
-```bash
-/api/sendEmail
-```
-
-Use a Gmail App Password, not your normal Gmail password.
-
-## Deployment
-
-The project is ready for deployment on Vercel.
-
-After deploying:
-
-1. Add the same environment variables in Vercel Project Settings.
-2. Redeploy the project.
-3. Confirm Supabase and email configuration are working correctly.
-
-## Repository Description
-
-Suggested GitHub repository description:
-
-`Personal portfolio built with Next.js, Tailwind CSS, and Supabase.`
+---
+### Notes for you (delete before sending out)
+1. Two live demo links in your current PDF are dead: `creative-industry-55mg.vercel.app` (404) and `collab-editor.ddns.net` / `fall-detection.ddns.net` (unreachable). This draft drops them and links to GitHub instead — redeploy/restart those servers if you want the live links back in.
+2. EventHub and ChefNear have no personal-GitHub link since the repos live under the `Company-Training-Team2` and `SpaceTech-Team-2` orgs — linked to the orgs here instead. I prepared a GitHub profile README (`github_profile_readme.md` in this folder) that links both from your own profile — see the steps I sent you to publish it.
+3. Verify the SpaceTech start date ("Jul 2026 – Present") lines up with your July 2026 graduation date.
+4. ChefNear's commit history shows you wired a lot of real functionality (admin panel, wallets, payments) — more than "frontend contributor." Consider whether you want slightly bigger billing for it, without overstating the lead role (that stays EventHub's).
