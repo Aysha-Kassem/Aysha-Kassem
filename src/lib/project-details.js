@@ -823,6 +823,84 @@ const projectDetails = {
     ],
     stack: ["React", "TypeScript", "Vite", "Tailwind CSS"],
   },
+  "junior-hub": {
+    summary: "Led a multi-team build of an EdTech platform for school students.",
+    category: "Team Project · EdTech Platform (Team Lead)",
+    intro:
+      "Junior Hub is an EdTech platform for school students aged 11-18 at SpaceTech, helping them discover a career track (Frontend, Data, Game Dev, and more), learn through structured lessons, connect with mentors, and work in squads on sprint-based internship projects. I lead the team building it — a Next.js web app, a separate admin dashboard, a .NET 9 backend, and a Python AI service — across UI/UX, frontend, backend, AI, QA, and mobile sub-teams.",
+    quickFacts: [
+      { label: "Role", value: "Team Lead + Full-Stack Developer" },
+      { label: "Users", value: "Students, guardians, mentors, teachers, admins" },
+      { label: "My Focus", value: "Frontend, admin dashboard, backend, AI integration" },
+      { label: "Team", value: "UI/UX, Frontend, .NET Backend, AI, QA, Mobile" },
+    ],
+    links: [
+      { label: "Team Org", href: "https://github.com/junior-hub-eg" },
+      { label: "Live App", href: "https://junor-hub-front.vercel.app" },
+      { label: "Admin Dashboard", href: "https://junior-hub-admin.vercel.app" },
+    ],
+    metrics: [
+      { label: "Leadership", value: "Led frontend, backend, AI, QA, and mobile sub-teams" },
+      { label: "Scope", value: "Student, guardian, mentor, teacher, and admin experiences" },
+      { label: "Real-time", value: "SignalR live task boards and leaderboards" },
+    ],
+    timeline: [
+      { phase: "Foundation", detail: "Scoped the product from a PRD and a six-sprint plan; set up the Next.js frontend, .NET 9 Clean Architecture backend, and role-based routing for every role." },
+      { phase: "Track Discovery", detail: "Built the AI-guided interview that places each student into one of eight tracks with a match percentage, backed by a Python AI service." },
+      { phase: "Learning & Mentorship", detail: "Shipped lessons, quizzes, XP/badges/streaks, and mentor matching and profiles." },
+      { phase: "Internship Squads", detail: "Built sprint-based squads with task boards, leaderboards, live SignalR updates, GitHub/Figma activity tracking, and monitor/mentor review flows." },
+      { phase: "Admin & Polish", detail: "Split the admin panel into its own app, added first-visit tours for every role, and an Arabic/English bilingual RTL layout throughout." },
+    ],
+    overview: [
+      "Junior Hub helps school students figure out and start a tech career path: an AI-guided interview recommends a track (Frontend, Data, Game Dev, and others), students work through lessons and quizzes to earn XP and badges, get matched with a mentor, and eventually join a squad for a sprint-based internship project with real tasks, deadlines, and a leaderboard.",
+      "As team lead, I set the technical direction across four services — a student-facing Next.js app, a separate Next.js admin dashboard, a .NET 9 Clean Architecture backend, and a Python AI service — while personally building the majority of both frontends and a large share of the backend myself, alongside teammates on backend, AI, QA, and mobile.",
+    ],
+    problem: [
+      "Students have little structured way to explore tech career tracks, learn at their own pace, find a relevant mentor, and get real internship-style project experience, all in one bilingual (Arabic/English) platform built for their age group.",
+      "Coordinating five sub-teams (UI/UX, Frontend, Backend, AI, QA, Mobile) against a shared PRD meant the risk wasn't any one feature, but keeping every service's contracts — auth tokens, API shapes, the AI interview protocol — in sync as the build moved sprint to sprint.",
+    ],
+    highlights: [
+      "AI-guided Track Discovery interview (voice or text, Arabic or English) that returns the top 3 matching tracks with a match percentage",
+      "Structured lessons and quizzes per track with XP, streaks, and badges, plus a track-aware student assistant chatbot",
+      "Mentor directory and matching, with mentor-side student management",
+      "Sprint-based internship squads: task boards, leave requests, at-risk squad flags, GitHub/Figma activity tracking, peer evaluation, and a public portfolio per student",
+      "Live task board and leaderboard updates over SignalR as squads complete tasks",
+      "A separate admin dashboard covering students, squads, mentors, tracks, roles, projects, certificates, reports, and approvals",
+      "First-visit guided tours for every role, and a full Arabic (RTL) / English bilingual interface",
+    ],
+    workflow: [
+      "A student registers (with guardian consent, per the product spec), completes the AI Track Discovery interview, and gets matched to a track with a percentage fit.",
+      "They work through that track's lessons and quizzes, earning XP, streaks, and badges, and can choose or change a mentor along the way.",
+      "Once ready, a student joins a squad for a sprint-based internship project: a shared task board with deadlines, evidence submission, and monitor/mentor review (approve, return, or extend), with live updates and a school-wide leaderboard.",
+      "Mentors, teachers, and admins each get a role-specific area — from managing a mentor's own students to full platform administration in the separate AdminDash app.",
+    ],
+    architecture: [
+      "The student-facing frontend is a Next.js 16 app (App Router, TypeScript, Tailwind v4) with routing split by role (/learner, /guardian, /mentor, /admin-adjacent areas) and a typed API client talking to the .NET backend.",
+      "The admin dashboard is a separate Next.js app (split out from the main frontend) so only admin accounts can reach it, talking to the same backend.",
+      "The backend is ASP.NET Core (.NET 9) in Clean Architecture (Domain, Application, Infrastructure, Api), with EF Core/SQL Server, JWT auth, and a SignalR hub for live task-board and leaderboard updates.",
+      "The AI service is a stateless Python/FastAPI service behind the Track Discovery interview and the student assistant chatbot, using Groq-hosted models for speech-to-text, the interview itself, text-to-speech, and tool-calling chat, reached by the backend over a signed, authenticated contract.",
+    ],
+    technicalFocus: [
+      "Led planning and task breakdown across sub-teams, reviewed pull requests, and managed the Git branching/merge workflow for a multi-repo, multi-service build.",
+      "Built the student-facing frontend and the admin dashboard end-to-end, including the bilingual Arabic/English RTL layout, onboarding tours, and the gamified learning and internship UI.",
+      "Drove the majority of the .NET backend's feature work (auth, tracks, mentorship, interns/squads, admin endpoints) alongside backend teammates, and wired the frontend to the AI service's Track Discovery contract.",
+      "Kept frontend, backend, and AI contracts in sync as the product moved through its six-sprint plan, from a PRD and spec documents rather than an open-ended brief.",
+    ],
+    challenges: [
+      "Coordinating five sub-teams against one shared PRD and data-contract spec without constant blocking, especially where the AI service's interview protocol, the backend's entities, and the frontend's screens all had to agree.",
+      "Designing for five different roles (student, guardian, mentor, teacher, admin) without the product feeling like five disconnected apps.",
+      "Building real-time features (live task boards, leaderboards) that stay consistent across a squad of students working at the same time.",
+      "Shipping a fully bilingual, RTL-aware product for a young audience, where clarity and tone matter as much as functionality.",
+    ],
+    deployment: [
+      "The student frontend and admin dashboard are deployed on Vercel; the .NET backend is deployed with Swagger enabled for the demo; the AI service is deployed as its own service reachable only by the backend.",
+    ],
+    outcomes: [
+      "Junior Hub is my largest and most current leadership role: directing a five-discipline team through a PRD-driven, multi-sprint build of a real product, while remaining the primary hands-on developer across two of its four services.",
+      "It demonstrates end-to-end ownership — from sprint planning and PR review to shipping bilingual, real-time, role-based product surfaces — at a scale beyond a single-repo project.",
+    ],
+    stack: ["Next.js", "TypeScript", "Tailwind CSS", ".NET 9", "C#", "SignalR", "EF Core", "SQL Server", "Python", "FastAPI"],
+  },
 };
 
 const projectLiveUrlOverrides = {
